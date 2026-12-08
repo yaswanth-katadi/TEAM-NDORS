@@ -121,6 +121,14 @@
   letter-spacing: 1.5px;
 }
 
+.faculty-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+}
+
 /* Individual year sections */
 
 .year-section {

@@ -2,6 +2,20 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, UserRound } from 'lucide-react'
 import './Teams.css'
+import JayabrataPhoto from'../assets/images/teams/JD.jpeg'
+import SandipPhoto from '../assets/images/teams/SKL.jpg'
+import LakshyaAttriPhoto from '../assets/images/teams/Lakshay Attri (1).jpg'
+import AlokPhoto from '../assets/images/teams/Alok (1).jpg'
+import KritanuPhoto from '../assets/images/teams/kritanu chattopadhyay (1).png'
+import AsmitPhoto from '../assets/images/teams/Asmit (1).jpg';
+import DawlatPhoto from '../assets/images/teams/Dawlat kumar kanungo (1).jpg';
+import PrateekPhoto from '../assets/images/teams/Prateek.png';
+import SaunakPhoto from '../assets/images/teams/Saunak .jpg';
+import RishulPhoto from '../assets/images/teams/rishul.png';
+import AbhikPhoto from '../assets/images/teams/abhik.jpg';
+import HeethPhoto from '../assets/images/teams/heeth.jpeg';
+import SohamPhoto from '../assets/images/teams/Soham.jpg';
+import ShibamPhoto from '../assets/images/teams/Shibam.jpg';
 import adityaPhoto from '../assets/images/teams/member-aditya-bhat.jpg'
 import aradhyPhoto from '../assets/images/teams/member-aradhy-soni.jpg'
 import armanPhoto from '../assets/images/teams/member-arman-sahoo.jpg'
@@ -13,15 +27,17 @@ import shreyaPhoto from '../assets/images/teams/member-shreya-keshri.jpg'
 import shrutiPhoto from '../assets/images/teams/member-shruti-nath.jpg'
 import sohamPhoto from '../assets/images/teams/member-soham-rana.jpg'
 import sreejanPhoto from '../assets/images/teams/member-sreejan-paul.jpg'
-
+import MehuliPhoto from '../assets/images/teams/Mehuli_Maity.jpg'
 const facultyAdvisors = [
   {
     name: 'Prof. Jayabrata Dhar',
     department: 'Mechanical Engineering',
+    image:JayabrataPhoto
   },
   {
     name: 'Prof. Sandip Kumar Lahiri',
     department: 'Chemical Engineering',
+    image:SandipPhoto
   },
 ]
 
@@ -30,24 +46,24 @@ const membersByYear = [
     year: 'FOURTH YEAR',
     subtitle: 'Leading the team forward',
     members: [
-      { name: 'Lakshya Attri', role: 'CAPTAIN' },
-      { name: 'Alok Kumar', role: 'VICE CAPTAIN' },
-      { name: 'Heeth Bhandari' },
-      { name: 'Kritanu Chattopadhyay' },
+      { name: 'Lakshya Attri', role: 'CAPTAIN',image:LakshyaAttriPhoto},
+      { name: 'Alok Kumar', role: 'VICE CAPTAIN' ,image:AlokPhoto},
+      { name: 'Heeth Bhandari',image:HeethPhoto },
+      { name: 'Kritanu Chattopadhyay',image:KritanuPhoto },
     ],
   },
   {
     year: 'THIRD YEAR',
     subtitle: 'Building the next generation',
     members: [
-      { name: 'Abhik Banduri' },
-      { name: 'Asmit Kumar Shaw' },
-      { name: 'Dawlat Kumar Kanungo' },
-      { name: 'Prateek Pandey' },
-      { name: 'Rishul Shende' },
-      { name: 'Saunak Kamilya' },
-      { name: 'Shibam Bhattacharjee' },
-      { name: 'Soham Banerjee' },
+      { name: 'Abhik Banduri',image:AbhikPhoto },
+      { name: 'Asmit Kumar Shaw',image:AsmitPhoto },
+      { name: 'Dawlat Kumar Kanungo',image: DawlatPhoto},
+      { name: 'Prateek Pandey',image:PrateekPhoto },
+      { name: 'Rishul Shende',image:RishulPhoto },
+      { name: 'Saunak Kamilya',image:SaunakPhoto },
+      { name: 'Shibam Bhattacharjee',image:ShibamPhoto },
+      { name: 'Soham Banerjee',image:SohamPhoto },
     ],
   },
   {
@@ -60,7 +76,7 @@ const membersByYear = [
       { name: 'Charan Gandaboina', domain: 'ROLL CAGE', image: charanPhoto },
       { name: 'Diganta Kar', domain: 'SUSPENSION', image: digantaPhoto },
       { name: 'Jeevan Polamarasetty', domain: 'POWERTRAIN', image: jeevanPhoto },
-      { name: 'Mehuli Maity', domain: 'DOMAIN DETAILS PENDING' },
+      { name: 'Mehuli Maity', domain: 'DOMAIN DETAILS PENDING',image:MehuliPhoto },
       { name: 'Nambada Sai Vignesh', domain: 'DOMAIN DETAILS PENDING' },
       { name: 'Pratyaksh Raj', domain: 'POWERTRAIN', image: pratyakshPhoto },
       { name: 'Shreya Keshri', domain: 'BRAKES & SAFETY', image: shreyaPhoto },
@@ -83,9 +99,11 @@ function FacultySection() {
       <div className="faculty-grid">
         {facultyAdvisors.map((faculty) => (
           <article className="faculty-card" key={faculty.name}>
-            <div className="faculty-image">
-              <UserRound size={58} strokeWidth={1.2} />
-            </div>
+           <div className="faculty-image">
+                   {faculty.image ? (<img src={faculty.image} alt={faculty.name} />) : (
+    <UserRound size={58} strokeWidth={1.2} />
+  )}
+</div>
             <div className="faculty-info">
               <h3>{faculty.name}</h3>
               <p>{faculty.department}</p>

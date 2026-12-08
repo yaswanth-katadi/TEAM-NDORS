@@ -234,7 +234,8 @@ function Achievements() {
 
         <div className="achievement-record-placeholder">
           <span>NDORS COMPETITION RECORD</span>
-          <p>Official achievement details coming soon.</p>
+          <p>Official achievements details coming soon</p>
+
         </div>
       </section>
     </main>

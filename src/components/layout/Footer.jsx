@@ -101,7 +101,7 @@ function Footer() {
         </span>
 
         <span className="footer-credit">
-          Made with <b>♥</b> by Dev Team @ {new Date().getFullYear()}
+          Made with <b>♥</b> by SAE WEBDEV Team @ {new Date().getFullYear()}
           <span> · © All rights reserved.</span>
         </span>
       </div>
