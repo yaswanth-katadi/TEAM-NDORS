@@ -1,4 +1,3 @@
-
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import './About.css'
@@ -16,32 +15,27 @@ function About() {
       <div className="about-layout">
         <div className="about-heading">
           <h2>
-            BUILT BY
-            <span>PASSION.</span>
-            DRIVEN BY
-            <span>PURPOSE.</span>
+            IF MUD AIN&apos;T
+            <span>FLYING,</span>
+            YOU AIN&apos;T
+            <span>TRYING!</span>
           </h2>
         </div>
 
         <div className="about-description">
           <p className="about-intro">
-            Engineering is more than what we study.
-            It's what we build, test and bring to life.
+            FROM SPARKS IN THE WORKSHOP TO DUST ON THE TRACK
           </p>
 
           <p>
-            NIT Durgapur Off-Road Sports (NDORS) brings
-            together students driven by a shared interest
-            in engineering,
-            innovation and building competitive
-            off-road vehicles.
+            Team NDORS (NIT Durgapur Off-Road Sports) is the official off-road motorsports team of NIT Durgapur, driven by a passion for automotive engineering and the thrill of building something from the ground up.
+            We design ! We analyse ! manufacture and test our very own All Terrain Vehicle (ATV), bringing together students from different engineering disciplines to transform concepts into a competition ready vehicle.
+            From developing the rollcage and suspension to working on the powertrain, transmission, steering and brakes.
           </p>
 
           <p>
-            From the first design sketches to fabrication,
-            testing and competition, every stage is an
-            opportunity to learn, collaborate and push
-            beyond limits.
+            But our journey doesn't end in the workshop. We take our engineering to the competitive arena through BAJA SAEINDIA. One of India's premier collegiate engineering design competitions.
+            BAJA SAEINDIA is a national-level collegiate engineering design competition organised by SAEINDIA, where student teams conceptualise, design, fabricate and compete with their own All Terrain Vehicles.
           </p>
 
           <Link to="/teams" className="about-link">

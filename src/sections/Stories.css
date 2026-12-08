@@ -4,8 +4,8 @@
   --cyber-gold: #ffd166;
   --cyber-gold-glow: rgba(255, 209, 102, 0.65);
   --cyber-amber: #e29d52;
-  --cyber-panel: rgba(14, 16, 22, 0.9);
-  --cyber-border: rgba(255, 255, 255, 0.13);
+  --cyber-panel: rgba(14, 16, 22, 0.96);
+  --cyber-border: rgba(255, 255, 255, 0.15);
 
   position: relative;
   isolation: isolate;
@@ -384,8 +384,8 @@
   flex-direction: column;
   padding: 20px 20px 24px;
   background: linear-gradient(180deg,
-      rgba(16, 19, 27, 0.88) 0%,
-      rgba(10, 12, 17, 0.98) 100%);
+      rgba(16, 19, 27, 0.95) 0%,
+      rgba(10, 12, 17, 0.99) 100%);
 }
 
 .story-category {
@@ -512,7 +512,6 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-
   .stories-grid,
   .story-card,
   .story-image img,
