@@ -1,4 +1,3 @@
-
 import { useLayoutEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight, ChevronDown } from 'lucide-react'
@@ -9,6 +8,22 @@ import './Hero.css'
 
 function Hero() {
   const heroRef = useRef(null)
+
+  const handleExploreJourney = (e) => {
+    e.preventDefault()
+    const target = document.getElementById('about')
+    if (!target) return
+
+    if (window.__lenis) {
+      window.__lenis.scrollTo(target, {
+        offset: -84,
+        duration: 1.55,
+        easing: (t) => 1 - Math.pow(1 - t, 4),
+      })
+    } else {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    }
+  }
 
   useLayoutEffect(() => {
     const context = gsap.context(() => {
@@ -58,14 +73,15 @@ function Hero() {
     <section className="hero" ref={heroRef}>
       <div className="hero-image">
         <img
-  src={heroBuggy}
-  alt="Off-road BAJA buggy"
-  fetchPriority="high"
-  decoding="async"
-/>
+          src={heroBuggy}
+          alt="Off-road BAJA buggy"
+          fetchPriority="high"
+          decoding="async"
+        />
       </div>
 
       <div className="hero-shade" />
+      <div className="hero-grid-overlay" />
 
       <div className="hero-content">
         <p className="hero-label">
@@ -84,7 +100,11 @@ function Hero() {
         </p>
 
         <div className="hero-buttons">
-          <a href="#about" className="hero-button primary">
+          <a
+            href="#about"
+            onClick={handleExploreJourney}
+            className="hero-button primary"
+          >
             EXPLORE OUR JOURNEY <ArrowRight size={18} />
           </a>
 
@@ -95,11 +115,11 @@ function Hero() {
       </div>
 
       <div className="hero-bottom">
-        <span>DESIGN. BUILD. RACE.</span>
-        <a href="#about">
+        <span>DESIGN // BUILD // RACE</span>
+        <a href="#about" onClick={handleExploreJourney}>
           SCROLL TO EXPLORE <ChevronDown size={17} />
         </a>
-        <span>TEAM NDORS / NIT DURGAPUR</span>
+        <span>TEAM NDORS // NIT DURGAPUR</span>
       </div>
     </section>
   )

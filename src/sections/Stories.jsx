@@ -1,4 +1,4 @@
-
+import { useEffect, useRef, useState, useCallback } from 'react'
 import './Stories.css'
 
 import story01 from '../assets/images/stories/story-01.jpg'
@@ -125,11 +125,108 @@ const stories = [
   },
 ]
 
+const loopStories = [...stories, ...stories]
+const AUTO_SCROLL_INTERVAL = 3200
+
 function Stories() {
+  const gridRef = useRef(null)
+  const [centerIndex, setCenterIndex] = useState(0)
+
+  const getMetrics = () => {
+    const el = gridRef.current
+    if (!el) return { halfWidth: 0, step: 360 }
+    const card = el.querySelector('.story-card')
+    const gap = parseFloat(getComputedStyle(el).columnGap || getComputedStyle(el).gap) || 24
+    const step = (card ? card.offsetWidth : 330) + gap
+    const halfWidth = step * stories.length
+    return { halfWidth, step }
+  }
+
+  const scrollByDirection = useCallback((direction) => {
+    const el = gridRef.current
+    if (!el) return
+
+    const { halfWidth, step } = getMetrics()
+    if (!halfWidth) return
+
+    if (direction === 'right') {
+      if (el.scrollLeft >= halfWidth - 4) {
+        el.scrollTo({ left: el.scrollLeft - halfWidth, behavior: 'instant' })
+      }
+      el.scrollBy({ left: step, behavior: 'smooth' })
+    } else {
+      if (el.scrollLeft <= 4) {
+        el.scrollTo({ left: halfWidth, behavior: 'instant' })
+      }
+      el.scrollBy({ left: -step, behavior: 'smooth' })
+    }
+  }, [])
+
+  useEffect(() => {
+    const el = gridRef.current
+    if (!el) return
+
+    const updateCenterCard = () => {
+      const containerCenter = el.scrollLeft + el.clientWidth / 2
+      const cards = el.querySelectorAll('.story-card')
+      let closestIdx = 0
+      let minDistance = Infinity
+
+      cards.forEach((card, i) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2
+        const dist = Math.abs(containerCenter - cardCenter)
+        if (dist < minDistance) {
+          minDistance = dist
+          closestIdx = i % stories.length
+        }
+      })
+
+      setCenterIndex(closestIdx)
+    }
+
+    updateCenterCard()
+    el.addEventListener('scroll', updateCenterCard, { passive: true })
+    window.addEventListener('resize', updateCenterCard)
+    return () => {
+      el.removeEventListener('scroll', updateCenterCard)
+      window.removeEventListener('resize', updateCenterCard)
+    }
+  }, [])
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    const timer = setInterval(() => {
+      scrollByDirection('right')
+    }, AUTO_SCROLL_INTERVAL)
+
+    return () => clearInterval(timer)
+  }, [scrollByDirection])
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'ArrowRight') {
+      e.preventDefault()
+      scrollByDirection('right')
+    } else if (e.key === 'ArrowLeft') {
+      e.preventDefault()
+      scrollByDirection('left')
+    }
+  }
+
+  const activeStory = stories[centerIndex]
+  const progressPercent = ((centerIndex + 1) / stories.length) * 100
+
   return (
-    <section className="stories-section" id="stories">
+    <section
+      className="stories-section"
+      id="stories"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      aria-label="The NDORS Chronicles"
+    >
       <div className="stories-header">
-        <div>
+        <div className="stories-title-block">
           <span className="section-label">
             <span /> THE NDORS CHRONICLES
           </span>
@@ -140,39 +237,86 @@ function Stories() {
           </h2>
         </div>
 
-        <p>
-          Behind every vehicle is a journey of people,
-          persistence, engineering and memories.
-        </p>
-      </div>
+        <div className="stories-header-right">
+          <p className="stories-subtitle">
+            Behind every vehicle is a journey of people,
+            persistence, engineering and memories.
+          </p>
 
-      <div className="stories-grid">
-        {stories.map((story) => (
-          <article className="story-card" key={story.number}>
-            <div className="story-image">
-              <img
-                src={story.image}
-                alt={story.title}
-                loading="lazy"
-                decoding="async"
+          <div className="stories-telemetry">
+            <div className="stories-telemetry-meta">
+              <span>CENTER FEED</span>
+              <span>
+                <strong>{activeStory.number}</strong> / 15
+              </span>
+            </div>
+            <div className="stories-telemetry-track">
+              <div
+                className="stories-telemetry-fill"
+                style={{ width: `${progressPercent}%` }}
               />
-
-              <span className="story-number">{story.number}</span>
             </div>
-
-            <div className="story-content">
-              <span className="story-category">{story.category}</span>
-              <h3>{story.title}</h3>
-              <p>{story.description}</p>
-            </div>
-          </article>
-        ))}
+          </div>
+        </div>
       </div>
 
-      <div className="stories-scroll-hint">
-        <span>SCROLL TO EXPLORE</span>
-        <div className="stories-scroll-line" />
-        <span>15 STORIES</span>
+      <div className="stories-stage">
+        <button
+          type="button"
+          className="stories-arrow stories-arrow-left"
+          onClick={() => scrollByDirection('left')}
+          aria-label="Scroll stories left"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+
+        <div className="stories-grid" ref={gridRef}>
+          {loopStories.map((story, idx) => {
+            const isEvenNumber = Number(story.number) % 2 === 0
+            const isCenter = idx % stories.length === centerIndex
+
+            return (
+              <article
+                className={`story-card ${isEvenNumber ? 'is-staggered' : ''} ${isCenter ? 'is-center' : ''}`}
+                key={`${story.number}-${idx}`}
+              >
+                <div className="story-hud-bar">
+                  <span className="story-number">LOG // {story.number}</span>
+                  <span className="story-node-dot" />
+                </div>
+
+                <div className="story-image">
+                  <img
+                    src={story.image}
+                    alt={story.title}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                  <div className="story-scanline" />
+                </div>
+
+                <div className="story-content">
+                  <span className="story-category">{story.category}</span>
+                  <h3>{story.title}</h3>
+                  <p>{story.description}</p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+
+        <button
+          type="button"
+          className="stories-arrow stories-arrow-right"
+          onClick={() => scrollByDirection('right')}
+          aria-label="Scroll stories right"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+            <polyline points="9 18 15 12 9 6" />
+          </svg>
+        </button>
       </div>
     </section>
   )

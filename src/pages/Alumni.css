@@ -1,6 +1,6 @@
 .alumni-page {
   min-height: 100vh;
-  background: #080808;
+  background: transparent;
   color: #fff;
   overflow: hidden;
 }
@@ -139,7 +139,7 @@
 .alumni-batch-filters button {
   padding: 10px 16px;
   color: #aaa;
-  background: #151515;
+  background: rgba(21, 21, 21, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 30px;
   font-size: 10px;
@@ -164,7 +164,7 @@
   gap: 10px;
   padding: 11px 14px;
   color: #888;
-  background: #151515;
+  background: rgba(21, 21, 21, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 30px;
 }
@@ -198,7 +198,8 @@
   padding: 0;
   text-align: left;
   color: #fff;
-  background: linear-gradient(145deg, #19191b, #101011);
+  background: linear-gradient(145deg, rgba(25, 25, 27, 0.9), rgba(16, 16, 17, 0.94));
+  backdrop-filter: blur(8px);
   border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 13px;
   overflow: hidden;
@@ -295,7 +296,7 @@
   padding: 65px 20px;
   text-align: center;
   color: #888;
-  background: #121212;
+  background: rgba(18, 18, 18, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 12px;
 }

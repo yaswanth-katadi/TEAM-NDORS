@@ -1,8 +1,8 @@
-
 import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-
+import FluxLines from './components/backgrounds/FluxLines'
+import './components/backgrounds/FluxLines.css'
 import Navbar from './components/layout/Navbar'
 import Footer from './components/layout/Footer'
 import IntroLoader from './components/animations/IntroLoader'
@@ -88,17 +88,33 @@ function App() {
   useScrollAnimations()
 
   return (
-    <>
-      <Navbar />
-      <AnimatedRoutes />
-      <Footer />
+    <div className="app-shell">
+      <div
+        className="global-flux-bg"
+        style={{
+          position: 'fixed',
+          inset: 0,
+          zIndex: 0,
+          pointerEvents: 'none',
+          backgroundColor: '#06070a',
+        }}
+        aria-hidden="true"
+      >
+        <FluxLines />
+      </div>
+
+      <div className="app-foreground" style={{ position: 'relative', zIndex: 1 }}>
+        <Navbar />
+        <AnimatedRoutes />
+        <Footer />
+      </div>
 
       <PageTransition pathname={location.pathname} />
 
       {!introComplete && (
         <IntroLoader onComplete={handleIntroComplete} />
       )}
-    </>
+    </div>
   )
 }
 

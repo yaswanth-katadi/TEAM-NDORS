@@ -1,8 +1,14 @@
-
 import { useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import logo from '../../assets/images/ndors-logo-optimized.png'
 import './IntroLoader.css'
+
+const BOOT_STEPS = [
+  'INITIALIZING CHASSIS TELEMETRY',
+  'CALIBRATING POWERTRAIN & SUSPENSION',
+  'SYNCING NIT DURGAPUR RACING DATA',
+  'SYSTEMS ONLINE // READY TO LAUNCH',
+]
 
 function IntroLoader({ onComplete }) {
   const [progress, setProgress] = useState(0)
@@ -14,7 +20,7 @@ function IntroLoader({ onComplete }) {
     const startTime = Date.now()
     let completionTimer
 
-    const minimumDuration = 2600
+    const minimumDuration = 2200
 
     const handlePageReady = () => {
       pageReady = true
@@ -26,11 +32,8 @@ function IntroLoader({ onComplete }) {
 
     const interval = setInterval(() => {
       const elapsed = Date.now() - startTime
-
-      const nextProgress = Math.min(
-        92,
-        Math.floor((elapsed / minimumDuration) * 92)
-      )
+      const eased = 1 - Math.pow(1 - Math.min(elapsed / minimumDuration, 1), 2.2)
+      const nextProgress = Math.min(94, Math.floor(eased * 94))
 
       setProgress(nextProgress)
 
@@ -41,9 +44,9 @@ function IntroLoader({ onComplete }) {
 
         completionTimer = setTimeout(() => {
           setIsVisible(false)
-        }, 450)
+        }, 380)
       }
-    }, 80)
+    }, 50)
 
     return () => {
       clearInterval(interval)
@@ -52,15 +55,21 @@ function IntroLoader({ onComplete }) {
     }
   }, [])
 
+  const stepIndex = Math.min(
+    BOOT_STEPS.length - 1,
+    Math.floor((progress / 100) * BOOT_STEPS.length)
+  )
+
   return (
     <AnimatePresence onExitComplete={onComplete}>
       {isVisible && (
         <motion.div
           className="intro-loader"
-          initial={{ opacity: 1 }}
+          initial={{ opacity: 1, clipPath: 'inset(0% 0% 0% 0%)' }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.75, ease: 'easeInOut' },
+            clipPath: 'inset(0% 0% 100% 0%)',
+            transition: { duration: 0.75, ease: [0.76, 0, 0.24, 1] },
           }}
         >
           {/* Background video */}
@@ -76,24 +85,30 @@ function IntroLoader({ onComplete }) {
             <source src="/videos/ndors-intro.mp4" type="video/mp4" />
           </video>
 
-          {/* Uniform dark overlay */}
           <div className="intro-overlay" />
-
-          {/* Subtle red atmospheric glow */}
+          <div className="intro-grid" />
+          <div className="intro-scanline" />
           <div className="intro-red-atmosphere" />
 
-          {/* Main loading content */}
-          <div className="intro-content">
+          {/* Top telemetry header */}
+          <div className="intro-top-hud">
+            <span>SYS // BAJA-SAE-IND</span>
+            <span className="intro-live-badge">
+              <i /> TELEMETRY LINK ACTIVE
+            </span>
+            <span>NITDGP // 23.5477° N</span>
+          </div>
 
+          {/* Center Emblem & Title */}
+          <div className="intro-content">
             <motion.div
-              className="intro-logo-wrapper"
-              initial={{ opacity: 0, scale: 0.88, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{
-                duration: 0.9,
-                ease: [0.22, 1, 0.36, 1],
-              }}
+              className="intro-emblem-stage"
+              initial={{ opacity: 0, scale: 0.85 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
             >
+              <div className="intro-ring intro-ring-outer" />
+              <div className="intro-ring intro-ring-inner" />
               <img
                 src={logo}
                 alt="NDORS Racing"
@@ -103,9 +118,9 @@ function IntroLoader({ onComplete }) {
 
             <motion.h1
               className="intro-title"
-              initial={{ opacity: 0, y: 15 }}
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
+              transition={{ delay: 0.15, duration: 0.7 }}
             >
               <span>TEAM</span>{' '}
               <span className="intro-title-red">NDORS</span>
@@ -115,7 +130,7 @@ function IntroLoader({ onComplete }) {
               className="intro-location"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.35, duration: 0.8 }}
+              transition={{ delay: 0.28, duration: 0.7 }}
             >
               <span />
               NIT DURGAPUR
@@ -126,21 +141,23 @@ function IntroLoader({ onComplete }) {
               className="intro-tagline"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              transition={{ delay: 0.5, duration: 0.8 }}
+              transition={{ delay: 0.4, duration: 0.7 }}
             >
               ENGINEERING <strong>BEYOND LIMITS.</strong>
             </motion.p>
 
+            {/* Telemetry Progress Gauge */}
             <motion.div
               className="intro-progress-section"
-              initial={{ opacity: 0, y: 12 }}
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.65, duration: 0.8 }}
+              transition={{ delay: 0.5, duration: 0.7 }}
             >
               <div className="intro-progress-info">
-                <span>INITIALIZING EXPERIENCE</span>
+                <span className="intro-boot-status">{BOOT_STEPS[stepIndex]}</span>
                 <span className="intro-percentage">
-                  {progress}%
+                  {String(progress).padStart(3, '0')}
+                  <small>%</small>
                 </span>
               </div>
 
@@ -160,12 +177,11 @@ function IntroLoader({ onComplete }) {
             </motion.div>
           </div>
 
-          {/* Racing corner accents */}
-          <div className="intro-corner intro-corner-left" />
-          <div className="intro-corner intro-corner-right" />
-
-          <div className="intro-stripes intro-stripes-top" />
-          <div className="intro-stripes intro-stripes-bottom" />
+          {/* Corner HUD brackets */}
+          <div className="intro-corner intro-corner-tl" />
+          <div className="intro-corner intro-corner-tr" />
+          <div className="intro-corner intro-corner-bl" />
+          <div className="intro-corner intro-corner-br" />
         </motion.div>
       )}
     </AnimatePresence>

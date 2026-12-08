@@ -1,6 +1,5 @@
-
 .achievements-page {
-  background: #080808;
+  background: transparent;
   color: #fff;
 }
 
@@ -28,14 +27,14 @@
 .achievements-hero-image {
   object-fit: cover;
   object-position: center;
-  filter: brightness(0.65);
+  filter: brightness(0.3);
 }
 
 .achievements-hero-overlay {
   background: linear-gradient(
     90deg,
-    rgba(0, 0, 0, 0.94),
-    rgba(0, 0, 0, 0.65) 55%,
+    rgba(0, 0, 0, 0.9),
+    rgba(0, 0, 0, 0.6) 55%,
     rgba(0, 0, 0, 0.15)
   );
 }
@@ -159,7 +158,8 @@
 
 .achievement-card {
   min-width: 0;
-  background: #111;
+  background: rgba(17, 17, 17, 0.9);
+  backdrop-filter: blur(8px);
   border: 1px solid #292929;
   transition: transform 0.35s ease, border-color 0.35s ease;
 }
@@ -224,7 +224,7 @@
 
 .achievement-records {
   padding: 100px 8%;
-  background: #111;
+  background: rgba(17, 17, 17, 0.72);
   text-align: center;
 }
 
@@ -247,7 +247,7 @@
   padding: 45px 25px;
   border: 1px solid #393939;
   border-top: 2px solid #b51220;
-  background: #0b0b0b;
+  background: rgba(11, 11, 11, 0.88);
 }
 
 .achievement-record-placeholder span {
@@ -321,6 +321,7 @@
 /* Shared page rhythm and responsive refinements */
 .achievements-page {
   width: 100%;
+  background: transparent;
   overflow: clip;
 }
 
