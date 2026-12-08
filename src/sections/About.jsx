@@ -7,8 +7,8 @@ function About() {
     <section className="about-section" id="about">
       <div className="about-top">
         <span className="section-label">
-          <span /> WHO WE ARE
-        </span>
+           <span/> WHO WE ARE
+           </span>
         <span className="about-index">01 / ABOUT NDORS</span>
       </div>
 

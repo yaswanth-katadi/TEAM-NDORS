@@ -184,7 +184,7 @@ const link = gl => {
 };
 
 const FluxLines = ({
-  colors = ['#c20000', '#690000', '#580000'],
+  colors = ['#00007b5b', '#4e0000', '#0000008c'],
   speed = 0.1,
   scale = 1,
   turbulence = 0.2,

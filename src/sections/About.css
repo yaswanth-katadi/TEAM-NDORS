@@ -54,7 +54,13 @@
   padding: 85px 0;
   align-items: center;
 }
-
+.about-heading{
+   background-color: rgba(24, 22, 22, 0.179);
+  backdrop-filter: blur(100px);
+  padding: 20px;
+  border: 1px dotted rgba(93, 93, 93, 0.631);
+  clip-path: polygon(36px 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%, 0 36px);
+}
 .about-heading h2 {
   display: flex;
   flex-direction: column;
