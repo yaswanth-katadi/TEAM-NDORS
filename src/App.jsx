@@ -69,6 +69,7 @@ function AnimatedRoutes() {
             <Route path="/domains" element={<Domains />} />
             <Route path="/achievements" element={<Achievements />} />
             <Route path="/alumni" element={<Alumni />} />
+            <Route path="*" element={<Home />} />
           </Routes>
         </Suspense>
       </motion.div>
@@ -100,7 +101,11 @@ function App() {
         }}
         aria-hidden="true"
       >
-        <FluxLines />
+        <FluxLines
+          colors={['#c20000', '#690000', '#580000']}
+          mouseInteraction={false}
+          clickSwirl={false}
+        />
       </div>
 
       <div className="app-foreground" style={{ position: 'relative', zIndex: 1 }}>

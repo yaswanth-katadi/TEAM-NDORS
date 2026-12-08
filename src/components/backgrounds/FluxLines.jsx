@@ -184,10 +184,10 @@ const link = gl => {
 };
 
 const FluxLines = ({
-  colors = ['#00007b5b', '#4e0000', '#0000008c'],
+  colors = ['#c20000', '#690000', '#580000'],
   speed = 0.1,
   scale = 1,
-  turbulence = 0.2,
+  turbulence = 0.3,
   fluidity = 0.1,
   rimWidth = 0.2,
   sharpness = 2.5,
@@ -196,11 +196,6 @@ const FluxLines = ({
   lineWidth = 1,
   flowDirection = 'down',
   opacity = 1,
-  mouseInteraction = true,
-  mouseStrength = 1,
-  mouseRadius = 0.35,
-  mouseDampening = 0.15,
-  clickSwirl = true,
   intro = true,
   lightMode = false,
   transparent = true,
@@ -215,6 +210,7 @@ const FluxLines = ({
   const containerRef = useRef(null);
   const canvasRef = useRef(null);
   const wakeRef = useRef(null);
+
   const settings = {
     colors: Array.isArray(colors) && colors.length ? colors.slice(0, MAX_COLORS) : ['#ffffff'],
     speed,
@@ -228,18 +224,15 @@ const FluxLines = ({
     lineWidth: Math.max(0, lineWidth),
     flow: FLOW[flowDirection] ?? FLOW.down,
     opacity: clamp(opacity, 0, 1),
-    mouseInteraction,
-    mouseStrength: Math.max(0, mouseStrength),
-    mouseRadius: Math.max(0.01, mouseRadius),
-    mouseDampening: Math.max(0, mouseDampening),
-    clickSwirl,
+    mouseRadius: 0.35,
     intro,
     lightMode,
     transparent,
     backgroundColor,
     paused,
-    dpr
+    dpr,
   };
+
   const settingsRef = useRef(settings);
 
   useEffect(() => {
@@ -255,7 +248,7 @@ const FluxLines = ({
       premultipliedAlpha: true,
       antialias: false,
       depth: false,
-      stencil: false
+      stencil: false,
     });
     if (!container || !canvas || !gl) return undefined;
 
@@ -292,9 +285,6 @@ const FluxLines = ({
     const palette = new Float32Array(MAX_COLORS * 3);
 
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
-    const pointer = { x: 0, y: 0, inside: false };
-    const magnet = { x: 0, y: 0, active: 0 };
-    const swirl = { x: 0, y: 0, age: 10 };
     let time = 0;
     let reveal = settingsRef.current.intro && !reduce ? 0 : 1;
     let raf = 0;
@@ -324,10 +314,8 @@ const FluxLines = ({
       gl.uniform1f(u.uMaxHalf, 28 * ratio);
       gl.uniform3fv(u.uColors, palette);
       gl.uniform1i(u.uColorCount, s.colors.length);
-      gl.uniform4f(u.uMagnet, magnet.x, magnet.y, magnet.active * s.mouseStrength, s.mouseRadius);
-      const age = swirl.age;
-      const twist = 1.9 * Math.min(1, age / 0.23) * Math.exp(-Math.max(0, age - 0.23) * 1.1);
-      gl.uniform4f(u.uSwirl, swirl.x, swirl.y, canvas.height * 0.22 * (1 + age * 0.5), age < 6 ? twist : 0);
+      gl.uniform4f(u.uMagnet, 0, 0, 0, s.mouseRadius);
+      gl.uniform4f(u.uSwirl, 0, 0, canvas.height * 0.22, 0);
       gl.uniform1f(u.uReveal, intro * intro * (3 - 2 * intro));
       gl.uniform1f(u.uLight, s.lightMode ? 1 : 0);
       gl.uniform1f(u.uOpaque, s.transparent ? 0 : 1);
@@ -344,22 +332,11 @@ const FluxLines = ({
       last = now;
       const motion = s.paused || reduce ? 0 : 1;
       time += dt * motion;
-      swirl.age += dt;
       if (s.intro && !reduce && reveal < 1) reveal = Math.min(1, reveal + dt / INTRO_SECONDS);
       else if (!s.intro || reduce) reveal = 1;
 
-      const engaged = s.mouseInteraction && pointer.inside;
-      const follow = s.mouseDampening > 0 ? 1 - Math.exp(-dt / s.mouseDampening) : 1;
-      if (engaged) {
-        magnet.x += (pointer.x - magnet.x) * follow;
-        magnet.y += (pointer.y - magnet.y) * follow;
-      }
-      const target = engaged ? 1 : 0;
-      magnet.active += (target - magnet.active) * (1 - Math.exp(-dt / 0.3));
-      if (Math.abs(target - magnet.active) < 0.001) magnet.active = target;
-
       render();
-      const busy = motion > 0 || magnet.active !== target || reveal < 1 || swirl.age < 6;
+      const busy = motion > 0 || reveal < 1;
       if (busy) raf = requestAnimationFrame(frame);
       else last = 0;
     };
@@ -379,43 +356,6 @@ const FluxLines = ({
       wake();
     };
 
-    const locate = event => {
-      const rect = container.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      const ratio = canvas.width / Math.max(1, rect.width);
-      pointer.inside = x >= 0 && y >= 0 && x <= rect.width && y <= rect.height;
-      pointer.x = x * ratio;
-      pointer.y = (rect.height - y) * ratio;
-    };
-
-    const onPointerMove = event => {
-      const wasInside = pointer.inside;
-      locate(event);
-      if (pointer.inside && !wasInside && magnet.active < 0.05) {
-        magnet.x = pointer.x;
-        magnet.y = pointer.y;
-      }
-      wake();
-    };
-
-    const onPointerDown = event => {
-      onPointerMove(event);
-      if (!pointer.inside || !settingsRef.current.clickSwirl || reduce) return;
-      swirl.x = pointer.x;
-      swirl.y = pointer.y;
-      swirl.age = 0;
-      wake();
-    };
-
-    const onPointerUp = event => {
-      if (event.pointerType !== 'mouse') pointer.inside = false;
-    };
-
-    const onPointerLeave = () => {
-      pointer.inside = false;
-    };
-
     const onVisibility = () => {
       last = 0;
       wake();
@@ -431,11 +371,6 @@ const FluxLines = ({
       }
     });
     intersection.observe(container);
-    window.addEventListener('pointermove', onPointerMove, { passive: true });
-    window.addEventListener('pointerdown', onPointerDown, { passive: true });
-    window.addEventListener('pointerup', onPointerUp, { passive: true });
-    window.addEventListener('pointercancel', onPointerUp, { passive: true });
-    document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onVisibility);
     resize();
 
@@ -456,11 +391,6 @@ const FluxLines = ({
       wakeRef.current = null;
       resizeObserver.disconnect();
       intersection.disconnect();
-      window.removeEventListener('pointermove', onPointerMove);
-      window.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointerup', onPointerUp);
-      window.removeEventListener('pointercancel', onPointerUp);
-      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onVisibility);
       gl.deleteProgram(program.program);
       gl.deleteBuffer(buffer);
