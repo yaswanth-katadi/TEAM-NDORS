@@ -5,7 +5,7 @@ import './Teams.css'
 import JayabrataPhoto from'../assets/images/teams/JD.jpeg'
 import SandipPhoto from '../assets/images/teams/SKL.jpg'
 import LakshyaAttriPhoto from '../assets/images/teams/Lakshay Attri (1).jpg'
-import AlokPhoto from '../assets/images/teams/Alok (1).jpg'
+import AlokPhoto from '../assets/images/teams/Alok (1).JPG'
 import KritanuPhoto from '../assets/images/teams/kritanu chattopadhyay (1).png'
 import AsmitPhoto from '../assets/images/teams/Asmit (1).jpg';
 import DawlatPhoto from '../assets/images/teams/Dawlat kumar kanungo (1).jpg';
