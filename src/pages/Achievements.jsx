@@ -1,13 +1,35 @@
 
-import { useLayoutEffect, useRef } from 'react'
+import { useEffect,useLayoutEffect, useRef,useState } from 'react'
 import { ArrowDown } from 'lucide-react'
 import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 
+gsap.registerPlugin(ScrollTrigger)
 import './Achievements.css'
 
 import competition from '../assets/images/stories/competition.jpg'
 import buggy from '../assets/images/vehicles/vehicle-2.jpg'
 import team from '../assets/images/hero-buggy.jpg'
+
+import img1 from '../assets/images/achievement/img1.jpeg';
+import img2 from '../assets/images/achievement/img2.jpeg';
+import img3 from '../assets/images/achievement/img3.jpeg';
+import img4 from '../assets/images/achievement/img4.jpeg';
+import img5 from '../assets/images/achievement/img5.jpeg';
+import img6 from '../assets/images/achievement/img6.jpeg';
+import img7 from '../assets/images/achievement/img7.jpeg';
+import img8 from '../assets/images/achievement/img8.jpeg';
+import img9 from '../assets/images/achievement/img9.jpeg';
+import img10 from '../assets/images/achievement/img10.jpeg';
+import img11 from '../assets/images/achievement/img11.jpeg';
+import img12 from '../assets/images/achievement/img12.jpeg';
+import img13 from '../assets/images/achievement/img13.jpeg';
+import img14 from '../assets/images/achievement/img14.jpeg';
+
+const galleryImages = [
+    img1, img2, img3, img4, img5, img6, img7,
+    img8, img9, img10, img11, img12, img13, img14
+];
 
 const highlights = [
   {
@@ -109,7 +131,42 @@ function Achievements() {
 
     return () => context.revert()
   }, [])
+ const [activeIndex, setActiveIndex] = useState(0);
+const [paused, setPaused] = useState(false);
 
+useEffect(() => {
+  if (paused) return;
+
+  const timer = setInterval(() => {
+    setActiveIndex(prev => (prev + 1) % galleryImages.length);
+  }, 2500);
+
+  return () => clearInterval(timer);
+}, [paused]);
+
+const getOffset = (index) => {
+  let offset = index - activeIndex;
+
+  if (offset > galleryImages.length / 2) {
+    offset -= galleryImages.length;
+  }
+
+  if (offset < -galleryImages.length / 2) {
+    offset += galleryImages.length;
+  }
+
+  return offset;
+};
+
+const nextImage = () => {
+  setActiveIndex(prev => (prev + 1) % galleryImages.length);
+};
+
+const prevImage = () => {
+  setActiveIndex(prev =>
+    (prev - 1 + galleryImages.length) % galleryImages.length
+  );
+};
   return (
     <main className="achievements-page" ref={pageRef}>
       <section className="achievements-hero">
@@ -238,6 +295,80 @@ function Achievements() {
 
         </div>
       </section>
+      <section className="gallery-section">
+
+  <div
+    className="gallery-container"
+    onMouseEnter={() => setPaused(true)}
+    onMouseLeave={() => setPaused(false)}
+  >
+
+    <button
+      className="gallery-arrow gallery-prev"
+      onClick={prevImage}
+      aria-label="Previous image"
+    >
+      &#10094;
+    </button>
+
+    <div className="gallery-stage">
+
+      {galleryImages.map((image, index) => {
+        const offset = getOffset(index);
+
+        return (
+          <div
+            key={index}
+            className={`gallery-card ${offset === 0 ? "active" : ""}`}
+            style={{
+              transform: ` translateX(${offset * 85}%)
+  translateZ(${offset === 0 ? 100 : -Math.abs(offset) * 100}px)
+  rotateY(${offset * -25}deg)
+  scale(${offset === 0 ? 1 : 0.85})`,
+              opacity: Math.abs(offset) > 2 ? 0 : 1,
+              zIndex: 10 - Math.abs(offset),
+              pointerEvents: Math.abs(offset) > 2 ? "none" : "auto"
+            }}
+            onClick={() => setActiveIndex(index)}
+          >
+            <img
+              src={image}
+              alt={`Achievement ${index + 1}`}
+            />
+          </div>
+        );
+      })}
+
+    </div>
+
+    <button
+      className="gallery-arrow gallery-next"
+      onClick={nextImage}
+      aria-label="Next image"
+    >
+      &#10095;
+    </button>
+
+  </div>
+
+  <div className="gallery-counter">
+
+    <span>{String(activeIndex + 1).padStart(2, "0")}</span>
+
+    <div className="gallery-progress">
+      <div
+        className="gallery-progress-fill"
+        style={{
+          width: `${((activeIndex + 1) / galleryImages.length) * 100}%`
+        }}
+      />
+    </div>
+
+    <span>{String(galleryImages.length).padStart(2, "0")}</span>
+
+  </div>
+
+</section>
     </main>
   )
 }
