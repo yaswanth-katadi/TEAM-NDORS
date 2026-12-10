@@ -1,12 +1,14 @@
+
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight } from 'lucide-react'
 
 import {
   FaFacebookF as Facebook,
   FaInstagram as Instagram,
   FaLinkedinIn as Linkedin,
   FaYoutube as Youtube,
-} from "react-icons/fa";
+} from 'react-icons/fa'
+
 import logo from '../../assets/images/ndors-logo-optimized.png'
 import './Footer.css'
 
@@ -33,21 +35,39 @@ const socialLinks = [
   },
 ]
 
+const navigationLinks = [
+  { label: 'HOME', to: '/' },
+  { label: 'TEAMS', to: '/teams' },
+  { label: 'DOMAINS', to: '/domains' },
+  { label: 'ACHIEVEMENTS', to: '/achievements' },
+  { label: 'ALUMNI', to: '/alumni' },
+]
+
 function Footer() {
+  const currentYear = new Date().getFullYear()
+
   return (
     <footer className="site-footer">
-      <div className="footer-main">
-        <div className="footer-brand">
-          <img src={logo} alt="NDORS Racing logo" />
 
-          <p>
-            Engineering Beyond Limits.
-            <br />
-            Driven by passion. Built for the unbeaten.
-          </p>
+      <div className="footer-main">
+
+        {/* BRAND & SOCIALS */}
+        <div className="footer-brand">
+
+          <Link to="/" className="footer-logo-link" aria-label="NDORS Home">
+            <img
+              src={logo}
+              alt="NDORS Racing"
+              className="footer-logo"
+            />
+          </Link>
 
           <div className="footer-socials">
-            <span className="footer-heading">FOLLOW US</span>
+
+            <span className="footer-heading">
+              FOLLOW US
+            </span>
+
             <div className="footer-social-links">
               {socialLinks.map(({ label, href, Icon }) => (
                 <a
@@ -58,26 +78,41 @@ function Footer() {
                   aria-label={`Visit NDORS on ${label}`}
                   title={label}
                 >
-                  <Icon size={20} strokeWidth={2} />
+                  <Icon aria-hidden="true" />
                 </a>
               ))}
             </div>
+
           </div>
+
         </div>
 
-        <div className="footer-navigation">
-          <span className="footer-heading">EXPLORE</span>
-          <Link to="/">HOME</Link>
-          <Link to="/teams">TEAMS</Link>
-          <Link to="/domains">DOMAINS</Link>
-          <Link to="/achievements">ACHIEVEMENTS</Link>
-          <Link to="/alumni">ALUMNI</Link>
-        </div>
+        {/* NAVIGATION */}
+        <nav className="footer-navigation" aria-label="Footer navigation">
 
+          <span className="footer-heading">
+            EXPLORE
+          </span>
+
+          {navigationLinks.map(({ label, to }) => (
+            <Link key={label} to={to}>
+              {label}
+            </Link>
+          ))}
+
+        </nav>
+
+        {/* LOCATION */}
         <div className="footer-contact">
-          <span className="footer-heading">FIND US</span>
+
+          <span className="footer-heading">
+            FIND US
+          </span>
+
           <p>
-            National Institute of Technology Durgapur
+            National Institute of
+            <br />
+            Technology Durgapur
             <br />
             West Bengal, India
           </p>
@@ -85,26 +120,28 @@ function Footer() {
           <a
             href="https://nitdgp.ac.in/"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="footer-location"
           >
-            NIT DURGAPUR <ArrowUpRight size={16} />
+            NIT DURGAPUR
+            <ArrowUpRight size={15} />
           </a>
+
         </div>
+
       </div>
 
+      {/* COPYRIGHT */}
       <div className="footer-bottom">
-        <span>© {new Date().getFullYear()} TEAM NDORS</span>
 
-        {/* <span className="footer-tagline">
-          DESIGN <i>×</i> ENGINEER <i>×</i> BUILD <i>×</i> RACE
-        </span> */}
+        <p className="footer-credit">
+          Made with <span className="footer-heart">♥</span> by SAE WEBDEV Team @ {currentYear} Team NDORS. All rights reserved.
+        </p>
 
-        <span className="footer-credit">
-          Made with <b>♥</b> by SAE WEBDEV Team @ {new Date().getFullYear()}
-          <span>  © All rights reserved</span>
-        </span>
+       
+
       </div>
+
     </footer>
   )
 }
