@@ -5,12 +5,12 @@ import './Vehicles.css'
 
 import vehicle1 from '../assets/images/vehicles/vehicle-1.jpg'
 import vehicle2 from '../assets/images/vehicles/vehicle-2.jpg'
-import vehicle3 from '../assets/images/vehicles/vehicle-3.jpg'
+import vehicle3 from '../assets/images/vehicles/story-05.jpg'
 
 const vehicles = [
   {
     name: 'NDORS — GENERATION 01',
-    image: vehicle1,
+    image: vehicle3,
     number: '01',
     description: 'An earlier chapter in the NDORS engineering journey.',
   },
@@ -22,7 +22,7 @@ const vehicles = [
   },
   {
     name: 'NDORS — GENERATION 03',
-    image: vehicle3,
+    image: vehicle1,
     number: '03',
     description: 'Continuing the journey through design and fabrication.',
   },
