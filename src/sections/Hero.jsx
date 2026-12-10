@@ -1,8 +1,9 @@
+
 import { useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronDown } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { gsap } from 'gsap'
 
+import NdorsButton from '../components/NdorsButton'
 import heroBuggy from '../assets/images/hero-buggy.jpg'
 import './Hero.css'
 
@@ -11,6 +12,7 @@ function Hero() {
 
   const handleExploreJourney = (e) => {
     e.preventDefault()
+
     const target = document.getElementById('about')
     if (!target) return
 
@@ -28,9 +30,7 @@ function Hero() {
   useLayoutEffect(() => {
     const context = gsap.context(() => {
       const timeline = gsap.timeline({
-        defaults: {
-          ease: 'power3.out',
-        },
+        defaults: { ease: 'power3.out' },
       })
 
       timeline
@@ -100,25 +100,28 @@ function Hero() {
         </p>
 
         <div className="hero-buttons">
-          <a
+          <NdorsButton
             href="#about"
             onClick={handleExploreJourney}
-            className="hero-button primary"
+            variant="primary"
+            showArrow
           >
-            EXPLORE OUR JOURNEY <ArrowRight size={18} />
-          </a>
+            Explore Our Journey
+          </NdorsButton>
 
-          <Link to="/teams" className="hero-button secondary">
-            MEET THE TEAM
-          </Link>
+          <NdorsButton to="/teams" variant="secondary">
+            Meet The Team
+          </NdorsButton>
         </div>
       </div>
 
       <div className="hero-bottom">
         <span>DESIGN // BUILD // RACE</span>
+
         <a href="#about" onClick={handleExploreJourney}>
           SCROLL TO EXPLORE <ChevronDown size={17} />
         </a>
+
         <span>TEAM NDORS // NIT DURGAPUR</span>
       </div>
     </section>

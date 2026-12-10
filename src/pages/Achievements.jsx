@@ -1,376 +1,564 @@
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+} from "lucide-react";
 
-import { useEffect,useLayoutEffect, useRef,useState } from 'react'
-import { ArrowDown } from 'lucide-react'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import "./Achievements.css";
+import "../styles/ndors-buttons.css";
 
-gsap.registerPlugin(ScrollTrigger)
-import './Achievements.css'
+// =============================================
+// IMAGE IMPORTS
+// =============================================
 
-import competition from '../assets/images/stories/competition.jpg'
-import buggy from '../assets/images/vehicles/vehicle-2.jpg'
-import team from '../assets/images/hero-buggy.jpg'
+import vehicle2027 from "../assets/images/vehicles/vehicle-1.jpg";
+import vehicle2021 from "../assets/images/vehicles/vehicle-2.jpg";
 
-import img1 from '../assets/images/achievement/img1.jpeg';
-import img2 from '../assets/images/achievement/img2.jpeg';
-import img3 from '../assets/images/achievement/img3.jpeg';
-import img4 from '../assets/images/achievement/img4.jpeg';
-import img5 from '../assets/images/achievement/img5.jpeg';
-import img6 from '../assets/images/achievement/img6.jpeg';
-import img7 from '../assets/images/achievement/img7.jpeg';
-import img8 from '../assets/images/achievement/img8.jpeg';
-import img9 from '../assets/images/achievement/img9.jpeg';
-import img10 from '../assets/images/achievement/img10.jpeg';
-import img11 from '../assets/images/achievement/img11.jpeg';
-import img12 from '../assets/images/achievement/img12.jpeg';
-import img13 from '../assets/images/achievement/img13.jpeg';
-import img14 from '../assets/images/achievement/img14.jpeg';
+import img1 from "../assets/images/achievement/img1.jpeg";
+import img2 from "../assets/images/achievement/img2.jpeg";
+import img3 from "../assets/images/achievement/img3.jpeg";
+import img4 from "../assets/images/achievement/img4.jpeg";
+import img5 from "../assets/images/achievement/img5.jpeg";
+import img6 from "../assets/images/achievement/img6.jpeg";
+import img7 from "../assets/images/achievement/img7.jpeg";
+import img8 from "../assets/images/achievement/img8.jpeg";
+import img9 from "../assets/images/achievement/img9.jpeg";
+import img10 from "../assets/images/achievement/img10.jpeg";
+import img11 from "../assets/images/achievement/img11.jpeg";
+import img12 from "../assets/images/achievement/img12.jpeg";
+import img13 from "../assets/images/achievement/img13.jpeg";
+import img14 from "../assets/images/achievement/img14.jpeg";
 
-const galleryImages = [
-    img1, img2, img3, img4, img5, img6, img7,
-    img8, img9, img10, img11, img12, img13, img14
+// =============================================
+// ACHIEVEMENTS DATA
+// =============================================
+
+const achievements = [
+  {
+    id: "2027",
+    rank: "03",
+    category: "VIRTUAL RANK",
+    competition: "mBAJA",
+    year: "2027",
+    image: vehicle2027,
+    description:
+      "A result driven by engineering, teamwork and countless hours of preparation.",
+  },
+  {
+    id: "2021",
+    rank: "37",
+    category: "OVERALL RANK",
+    competition: "mBAJA",
+    year: "2021",
+    image: vehicle2021,
+    description:
+      "A milestone in the team's journey through design, fabrication and competition.",
+  },
 ];
 
-const highlights = [
-  {
-    number: '01',
-    category: 'COMPETITION',
-    title: 'The Competition Ground',
-    description: 'The place where preparation meets performance.',
-    image: competition,
-  },
-  {
-    number: '02',
-    category: 'ENGINEERING',
-    title: 'Machines Built With Purpose',
-    description:
-      'Every vehicle represents countless hours of engineering and fabrication.',
-    image: buggy,
-  },
-  {
-    number: '03',
-    category: 'TEAMWORK',
-    title: 'The People Behind The Journey',
-    description:
-      'A team effort that brings ideas, people and machines together.',
-    image: team,
-  },
-]
+// =============================================
+// VISUAL ARCHIVE DATA
+// =============================================
+
+const galleryImages = [
+  img1,
+  img2,
+  img3,
+  img4,
+  img5,
+  img6,
+  img7,
+  img8,
+  img9,
+  img10,
+  img11,
+  img12,
+  img13,
+  img14,
+];
+
+// =============================================
+// ACHIEVEMENTS COMPONENT
+// =============================================
 
 function Achievements() {
-  const pageRef = useRef(null)
+  const [galleryIndex, setGalleryIndex] = useState(0);
+  const [galleryPaused, setGalleryPaused] = useState(false);
+  const [cardStep, setCardStep] = useState(600);
 
-  useLayoutEffect(() => {
-    const context = gsap.context(() => {
-      const timeline = gsap.timeline({
-        defaults: { ease: 'power3.out' },
-      })
+  const galleryRef = useRef(null);
+  const touchStartX = useRef(0);
+  const wheelLock = useRef(false);
+  const wheelTimeout = useRef(null);
 
-      timeline
-        .from('.achievements-hero-image', {
-          scale: 1.12,
-          duration: 1.6,
-          ease: 'power2.out',
-        })
-        .from('.achievements-hero-content .section-label', {
-          y: 20,
-          opacity: 0,
-          duration: 0.6,
-        }, '-=1')
-        .from('.achievements-hero-content h1', {
-          y: 55,
-          opacity: 0,
-          duration: 0.8,
-        }, '-=0.4')
-        .from('.achievements-hero-content p, .achievements-hero-content a', {
-          y: 20,
-          opacity: 0,
-          duration: 0.6,
-          stagger: 0.15,
-        }, '-=0.4')
+  // ===========================================
+  // RESPONSIVE CAROUSEL MEASUREMENT
+  // ===========================================
 
-      gsap.from('.achievements-intro > div, .achievements-intro > p', {
-        y: 35,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '.achievements-intro',
-          start: 'top 85%',
-          once: true,
-        },
-      })
+  useEffect(() => {
+    const updateCardStep = () => {
+      const carousel = galleryRef.current;
 
-      gsap.from('.achievement-card', {
-        y: 45,
-        opacity: 0,
-        duration: 0.8,
-        stagger: 0.2,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '.achievement-grid',
-          start: 'top 85%',
-          once: true,
-        },
-      })
+      if (!carousel) return;
 
-      gsap.from('.achievement-records > *', {
-        y: 30,
-        opacity: 0,
-        duration: 0.7,
-        stagger: 0.15,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: '.achievement-records',
-          start: 'top 85%',
-          once: true,
-        },
-      })
-    }, pageRef)
+      const card = carousel.querySelector(".ach-gallery-card");
+      const track = carousel.querySelector(".ach-gallery-track");
 
-    return () => context.revert()
-  }, [])
- const [activeIndex, setActiveIndex] = useState(0);
-const [paused, setPaused] = useState(false);
+      if (!card || !track) return;
 
-useEffect(() => {
-  if (paused) return;
+      const cardWidth = card.getBoundingClientRect().width;
+      const gap =
+        parseFloat(window.getComputedStyle(track).columnGap) || 0;
 
-  const timer = setInterval(() => {
-    setActiveIndex(prev => (prev + 1) % galleryImages.length);
-  }, 2500);
+      setCardStep(cardWidth + gap);
+    };
 
-  return () => clearInterval(timer);
-}, [paused]);
+    updateCardStep();
 
-const getOffset = (index) => {
-  let offset = index - activeIndex;
+    const observer = new ResizeObserver(updateCardStep);
 
-  if (offset > galleryImages.length / 2) {
-    offset -= galleryImages.length;
-  }
+    if (galleryRef.current) {
+      observer.observe(galleryRef.current);
+    }
 
-  if (offset < -galleryImages.length / 2) {
-    offset += galleryImages.length;
-  }
+    window.addEventListener("resize", updateCardStep);
 
-  return offset;
-};
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", updateCardStep);
+    };
+  }, []);
 
-const nextImage = () => {
-  setActiveIndex(prev => (prev + 1) % galleryImages.length);
-};
+  // ===========================================
+  // NEXT / PREVIOUS NAVIGATION
+  // ===========================================
 
-const prevImage = () => {
-  setActiveIndex(prev =>
-    (prev - 1 + galleryImages.length) % galleryImages.length
-  );
-};
+  const moveGallery = (direction) => {
+    setGalleryIndex((current) => {
+      return (
+        (current + direction + galleryImages.length) %
+        galleryImages.length
+      );
+    });
+  };
+
+  // ===========================================
+  // AUTOPLAY
+  // ===========================================
+
+  useEffect(() => {
+    if (galleryPaused || galleryImages.length <= 1) return;
+
+    const interval = window.setInterval(() => {
+      setGalleryIndex((current) => {
+        return (current + 1) % galleryImages.length;
+      });
+    }, 4500);
+
+    return () => window.clearInterval(interval);
+  }, [galleryPaused]);
+
+  // ===========================================
+  // MOUSE WHEEL / TRACKPAD NAVIGATION
+  // ===========================================
+
+  const handleWheel = (event) => {
+    const direction =
+      Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX
+        : event.deltaY;
+
+    if (Math.abs(direction) < 8) return;
+
+    event.preventDefault();
+
+    if (wheelLock.current) return;
+
+    wheelLock.current = true;
+    setGalleryPaused(true);
+
+    moveGallery(direction > 0 ? 1 : -1);
+
+    window.clearTimeout(wheelTimeout.current);
+
+    wheelTimeout.current = window.setTimeout(() => {
+      wheelLock.current = false;
+      setGalleryPaused(false);
+    }, 700);
+  };
+
+  // ===========================================
+  // TOUCH / SWIPE SUPPORT
+  // ===========================================
+
+  const handleTouchStart = (event) => {
+    touchStartX.current = event.touches[0].clientX;
+    setGalleryPaused(true);
+  };
+
+  const handleTouchEnd = (event) => {
+    const touchEndX = event.changedTouches[0].clientX;
+    const difference = touchStartX.current - touchEndX;
+
+    if (Math.abs(difference) > 45) {
+      moveGallery(difference > 0 ? 1 : -1);
+    }
+
+    setGalleryPaused(false);
+  };
+
+  // ===========================================
+  // CALCULATE IMAGE POSITION
+  // ===========================================
+
+  const getRelativePosition = (index) => {
+    const total = galleryImages.length;
+
+    let offset = index - galleryIndex;
+
+    if (offset > total / 2) {
+      offset -= total;
+    }
+
+    if (offset < -total / 2) {
+      offset += total;
+    }
+
+    return offset;
+  };
+
+  // ===========================================
+  // CLEANUP
+  // ===========================================
+
+  useEffect(() => {
+    return () => {
+      window.clearTimeout(wheelTimeout.current);
+    };
+  }, []);
+
+  // ===========================================
+  // RENDER
+  // ===========================================
+
   return (
-    <main className="achievements-page" ref={pageRef}>
-      <section className="achievements-hero">
-        <img
-          src={competition}
-          alt="Team NDORS at a competition"
-          className="achievements-hero-image"
-          loading="lazy"
-          decoding="async"
-        />
+    <main className="achievements-page">
 
-        <div className="achievements-hero-overlay" />
+      {/* HERO SECTION */}
 
-        <div className="achievements-hero-content">
-          <span className="section-label">
-            <span /> OUR JOURNEY. OUR MILESTONES.
+      <section className="ach-hero">
+        <div className="ach-hero-content">
+
+          <span className="ach-eyebrow">
+            OUR JOURNEY / OUR ACHIEVEMENTS
           </span>
 
-          <h1>
-            PROVEN
-            <span> THROUGH ACTION.</span>
+          <h1 className="ach-hero-title">
+            ENGINEERED TO <span>EXPLORE.</span>
+            <br />
+            BUILT TO <span>CONQUER.</span>
           </h1>
 
-          <p>
-            Every competition, every challenge and every
-            milestone is part of the Team NDORS journey.
+          <p className="ach-hero-description">
+            Every competition tells a story. Every machine carries
+            the effort, ideas and determination of the people
+            behind it.
           </p>
 
-          <a href="#achievement-highlights">
-            EXPLORE OUR JOURNEY
-            <ArrowDown size={17} />
+          <a
+            href="#ach-results"
+            className="ach-scroll-link ndors-shared-button primary"
+          >
+            <span>EXPLORE OUR JOURNEY</span>
+            <ArrowDown size={16} />
           </a>
-        </div>
 
-        <span className="achievements-hero-index">
-          NDORS / ACHIEVEMENTS
-        </span>
+        </div>
       </section>
 
-      <section className="achievements-intro">
-        <div>
-          <span className="section-label">
-            <span /> BEYOND THE FINISH LINE
-          </span>
+      {/* INTRODUCTION */}
+
+      <section className="ach-intro">
+
+        <div className="ach-intro-label">
+          <span>THE JOURNEY</span>
+        </div>
+
+        <div className="ach-intro-content">
 
           <h2>
-            EVERY MILESTONE
-            <span> HAS A STORY.</span>
+            MORE THAN
+            <br />
+            <span>JUST RESULTS.</span>
           </h2>
-        </div>
 
-        <p>
-          Our journey is shaped by engineering challenges,
-          competition experiences and the determination
-          to keep moving forward. Explore moments from
-          our journey.
-        </p>
+          <p>
+            Behind every rank is a journey of design, testing,
+            fabrication and teamwork. Our achievements represent
+            the dedication of every member who has contributed
+            to Team NDORS.
+          </p>
+
+        </div>
       </section>
 
+      {/* ACHIEVEMENT RECORDS */}
+
       <section
-        className="achievement-highlights"
-        id="achievement-highlights"
+        className="ach-results-section"
+        id="ach-results"
       >
-        <div className="achievement-heading">
+
+        <div className="ach-section-heading">
+
           <div>
-            <span className="section-label">
-              <span /> THE NDORS ARCHIVE
+            <span className="ach-section-kicker">
+              ON THE RECORD
+            </span>
+
+            <h2>
+              BUILT THROUGH
+              <span> PERFORMANCE.</span>
+            </h2>
+          </div>
+
+          <p>
+            Milestones that mark our progress on the
+            competition stage.
+          </p>
+
+        </div>
+
+        <div className="ach-results-grid">
+
+          {achievements.map((item) => (
+            <article
+              className="ach-result-card"
+              key={item.id}
+            >
+
+              <div className="ach-result-image">
+
+                <img
+                  src={item.image}
+                  alt={`Team NDORS ${item.competition} ${item.year}`}
+                  loading="lazy"
+                  decoding="async"
+                />
+
+              </div>
+
+              <div className="ach-result-content">
+
+                <div className="ach-result-meta">
+                  <span>{item.competition}</span>
+                  <span>{item.year}</span>
+                </div>
+
+                <div className="ach-result-rank">
+
+                  <span className="ach-result-rank-number">
+                    {item.rank}
+                  </span>
+
+                  <div className="ach-result-rank-info">
+                    <span className="ach-result-category">
+                      {item.category}
+                    </span>
+
+                    <h3>{item.competition}</h3>
+                  </div>
+
+                </div>
+
+                <p>{item.description}</p>
+
+                <div className="ach-result-bottom">
+                  <span>TEAM NDORS</span>
+                  <span>INDIA</span>
+                </div>
+
+              </div>
+
+            </article>
+          ))}
+
+        </div>
+      </section>
+
+      {/* VISUAL ARCHIVE */}
+
+      <section
+        className="ach-gallery-section"
+        id="gallery"
+      >
+
+        <div className="ach-gallery-heading">
+
+          <div>
+
+            <span className="ach-gallery-kicker">
+              VISUAL ARCHIVE
             </span>
 
             <h2>
               MOMENTS THAT
-              <span> DEFINE US.</span>
+              <span> MOVE US.</span>
             </h2>
+
+            <p>
+              A visual journey through our competitions,
+              machines and the people behind them.
+            </p>
+
           </div>
 
-          <span className="achievement-side-label">
-            ENGINEERED WITH PASSION
+          <span className="ach-gallery-side-label">
+            VISUAL ARCHIVE / NDORS
           </span>
-        </div>
-
-        <div className="achievement-grid">
-          {highlights.map((item) => (
-            <article
-              className="achievement-card"
-              key={item.number}
-            >
-              <div className="achievement-image">
-                <img loading="lazy"
-                decoding="async" 
-                src={item.image} alt={item.title} />
-
-                <span className="achievement-number">
-                  {item.number}
-                </span>
-
-              </div>
-
-              <div className="achievement-card-content">
-                <span>{item.category}</span>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="achievement-records">
-        <span className="section-label">
-          <span /> OFFICIAL RECORDS
-        </span>
-
-        <h2>
-          THE RESULTS
-          <span> SPEAK FOR THEMSELVES.</span>
-        </h2>
-
-        <p>
-          Competition results, awards and official
-          recognitions will be presented here.
-        </p>
-
-        <div className="achievement-record-placeholder">
-          <span>NDORS COMPETITION RECORD</span>
-          <p>Official achievements details coming soon</p>
 
         </div>
-      </section>
-      <section className="gallery-section">
 
-  <div
-    className="gallery-container"
-    onMouseEnter={() => setPaused(true)}
-    onMouseLeave={() => setPaused(false)}
-  >
+        {/* DEPTH CAROUSEL */}
 
-    <button
-      className="gallery-arrow gallery-prev"
-      onClick={prevImage}
-      aria-label="Previous image"
-    >
-      &#10094;
-    </button>
+        <div
+          className="ach-gallery-carousel"
+          ref={galleryRef}
+          onMouseEnter={() => setGalleryPaused(true)}
+          onMouseLeave={() => setGalleryPaused(false)}
+          onWheel={handleWheel}
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
 
-    <div className="gallery-stage">
-
-      {galleryImages.map((image, index) => {
-        const offset = getOffset(index);
-
-        return (
-          <div
-            key={index}
-            className={`gallery-card ${offset === 0 ? "active" : ""}`}
-            style={{
-              transform: ` translateX(${offset * 85}%)
-  translateZ(${offset === 0 ? 100 : -Math.abs(offset) * 100}px)
-  rotateY(${offset * -25}deg)
-  scale(${offset === 0 ? 1 : 0.85})`,
-              opacity: Math.abs(offset) > 2 ? 0 : 1,
-              zIndex: 10 - Math.abs(offset),
-              pointerEvents: Math.abs(offset) > 2 ? "none" : "auto"
-            }}
-            onClick={() => setActiveIndex(index)}
+          <button
+            className="ach-gallery-arrow ach-gallery-prev"
+            onClick={() => moveGallery(-1)}
+            aria-label="Previous image"
+            type="button"
           >
-            <img
-              src={image}
-              alt={`Achievement ${index + 1}`}
-            />
+            <ArrowLeft size={21} />
+          </button>
+
+          <div className="ach-gallery-viewport">
+
+            <div className="ach-gallery-track">
+
+              {galleryImages.map((image, index) => {
+
+                const offset = getRelativePosition(index);
+                const isActive = offset === 0;
+                const distance = Math.abs(offset);
+
+                const scale = isActive
+                  ? 1
+                  : distance === 1
+                    ? 0.86
+                    : 0.74;
+
+                const opacity = distance > 2
+                  ? 0
+                  : isActive
+                    ? 1
+                    : distance === 1
+                      ? 0.68
+                      : 0.2;
+
+                return (
+                  <article
+                    className={`ach-gallery-card ${
+                      isActive ? "is-active" : ""
+                    }`}
+                    key={index}
+                    style={{
+                      transform: `
+                        translate(-50%, -50%)
+                        translateX(${offset * cardStep * 0.76}px)
+                        scale(${scale})
+                        rotateY(${offset * -7}deg)
+                      `,
+                      opacity,
+                      zIndex: 10 - distance,
+                      pointerEvents:
+                        distance > 1 ? "none" : "auto",
+                      visibility:
+                        distance > 2 ? "hidden" : "visible",
+                    }}
+                    aria-hidden={!isActive}
+                  >
+
+                    <img
+                      src={image}
+                      alt="Team NDORS competition and workshop moments"
+                      draggable="false"
+                      loading={distance <= 1 ? "eager" : "lazy"}
+                      decoding="async"
+                    />
+
+                  </article>
+                );
+              })}
+
+            </div>
+
           </div>
-        );
-      })}
 
-    </div>
+          <button
+            className="ach-gallery-arrow ach-gallery-next"
+            onClick={() => moveGallery(1)}
+            aria-label="Next image"
+            type="button"
+          >
+            <ArrowRight size={21} />
+          </button>
 
-    <button
-      className="gallery-arrow gallery-next"
-      onClick={nextImage}
-      aria-label="Next image"
-    >
-      &#10095;
-    </button>
+        </div>
 
-  </div>
+        {/* ARCHIVE DESCRIPTION */}
 
-  <div className="gallery-counter">
+        <div className="ach-gallery-archive-info">
 
-    <span>{String(activeIndex + 1).padStart(2, "0")}</span>
+          <div className="ach-gallery-archive-copy">
 
-    <div className="gallery-progress">
-      <div
-        className="gallery-progress-fill"
-        style={{
-          width: `${((activeIndex + 1) / galleryImages.length) * 100}%`
-        }}
-      />
-    </div>
+            <span className="ach-gallery-archive-kicker">
+              BEYOND THE FINISH LINE
+            </span>
 
-    <span>{String(galleryImages.length).padStart(2, "0")}</span>
+            <h3>
+              BUILT IN THE WORKSHOP.
+              <strong> REMEMBERED ON THE TRACK.</strong>
+            </h3>
 
-  </div>
+            <p>
+              From the first fabrication to the final competition
+              run, these moments capture the people, effort and
+              engineering behind every achievement.
+            </p>
 
-</section>
+          </div>
+
+          <div className="ach-gallery-archive-mark">
+            <span>NDORS</span>
+            <span>RACING / ENGINEERING</span>
+          </div>
+
+        </div>
+
+        {/* FOOTER */}
+
+        <div className="ach-gallery-footer">
+
+          <span>TEAM NDORS / VISUAL ARCHIVE</span>
+
+          <span>ENGINEERING BEYOND LIMITS</span>
+
+        </div>
+
+      </section>
+
     </main>
-  )
+  );
 }
 
-export default Achievements
+export default Achievements;

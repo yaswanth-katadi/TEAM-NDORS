@@ -1,11 +1,11 @@
-
 import './Domains.css'
+import '../styles/ndors-buttons.css'
 
-import powertrainImage from '../assets/images/vehicles/vehicle-1.jpg'
-import rollCageImage from '../assets/images/vehicles/vehicle-2.jpg'
-import suspensionImage from '../assets/images/vehicles/vehicle-3.jpg'
-import steeringImage from '../assets/images/stories/fabrication.jpg'
-import brakesImage from '../assets/images/stories/workshop.jpg'
+import powertrainImage from '../assets/images/domains/powertrain.jpg'
+import rollCageImage from '../assets/images/domains/rollcage.jpg'
+import suspensionImage from '../assets/images/domains/suspension.jpg'
+import steeringImage from '../assets/images/domains/steering.jpg'
+import brakesImage from '../assets/images/domains/brakes.jpg'
 
 const domains = [
   {
@@ -109,7 +109,10 @@ function Domains() {
             off-road engineering journey.
           </p>
 
-          <a href="#explore-domains" className="domains-hero-button">
+          <a
+            href="#explore-domains"
+            className="domains-hero-button ndors-shared-button primary"
+          >
             EXPLORE OUR DOMAINS
             <span>↘</span>
           </a>
@@ -130,7 +133,10 @@ function Domains() {
       <section className="domains-overview" id="explore-domains">
         <div className="domains-overview-heading">
           <div>
-            <span className="domains-eyebrow">BEHIND EVERY COMPONENT</span>
+            <span className="domains-eyebrow">
+              BEHIND EVERY COMPONENT
+            </span>
+
             <h2>
               ONE MACHINE.
               <br />
@@ -150,10 +156,12 @@ function Domains() {
             <strong>05</strong>
             <span>ENGINEERING DOMAINS</span>
           </div>
+
           <div>
             <strong>01</strong>
             <span>COMMON MISSION</span>
           </div>
+
           <div>
             <strong>∞</strong>
             <span>WAYS TO INNOVATE</span>
@@ -171,7 +179,9 @@ function Domains() {
         <div className="domains-grid">
           {domains.map((domain, index) => (
             <article
-              className={`domain-card ${index === 0 ? 'domain-card-featured' : ''}`}
+              className={`domain-card ${
+                index === 0 ? 'domain-card-featured' : ''
+              }`}
               id={`domain-${domain.number}`}
               key={domain.number}
             >
@@ -184,7 +194,9 @@ function Domains() {
 
                 <div className="domain-visual-shade" />
 
-                <span className="domain-number">{domain.number}</span>
+                <span className="domain-number">
+                  {domain.number}
+                </span>
 
                 <span className="domain-visual-caption">
                   NDORS / ENGINEERING
@@ -208,25 +220,25 @@ function Domains() {
 
                 {/* TECHNICAL DETAILS — ALWAYS VISIBLE */}
                 <div
-  className="domain-work"
-  id={`domain-work-${domain.number}`}
->
-  <h4>WHAT WE WORK ON</h4>
+                  className="domain-work"
+                  id={`domain-work-${domain.number}`}
+                >
+                  <h4>WHAT WE WORK ON</h4>
 
-  <ul>
-    {domain.work.map((item, workIndex) => (
-      <li key={item}>
-        <span className="work-number">
-          {String(workIndex + 1).padStart(2, '0')}
-        </span>
+                  <ul>
+                    {domain.work.map((item, workIndex) => (
+                      <li key={item}>
+                        <span className="work-number">
+                          {String(workIndex + 1).padStart(2, '0')}
+                        </span>
 
-        <span className="work-text">
-          {item}
-        </span>
-      </li>
-    ))}
-  </ul>
-</div>
+                        <span className="work-text">
+                          {item}
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </article>
           ))}
@@ -252,13 +264,18 @@ function Domains() {
             capable of conquering the terrain.
           </p>
 
-          <a href="/teams" className="domains-closing-link">
+          <a
+            href="/teams"
+            className="domains-closing-link ndors-shared-button secondary"
+          >
             MEET THE PEOPLE BEHIND IT
             <span>↗</span>
           </a>
         </div>
 
-        <div className="domains-closing-mark">NDORS</div>
+        <div className="domains-closing-mark">
+          NDORS
+        </div>
       </section>
 
     </main>

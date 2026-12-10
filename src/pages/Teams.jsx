@@ -28,6 +28,8 @@ import shrutiPhoto from '../assets/images/teams/member-shruti-nath.jpg'
 import sohamPhoto from '../assets/images/teams/member-soham-rana.jpg'
 import sreejanPhoto from '../assets/images/teams/member-sreejan-paul.jpg'
 import MehuliPhoto from '../assets/images/teams/Mehuli_Maity.jpg'
+import vigneshphoto from '../assets/images/teams/vignesh.jpg'
+
 const facultyAdvisors = [
   {
     name: 'Prof. Jayabrata Dhar',
@@ -77,7 +79,7 @@ const membersByYear = [
       { name: 'Diganta Kar', domain: 'SUSPENSION', image: digantaPhoto },
       { name: 'Jeevan Polamarasetty', domain: 'POWERTRAIN', image: jeevanPhoto },
       { name: 'Mehuli Maity', domain: 'DOMAIN DETAILS PENDING',image:MehuliPhoto },
-      { name: 'Nambada Sai Vignesh', domain: 'DOMAIN DETAILS PENDING' },
+      { name: 'Nambada Sai Vignesh', domain: 'STEERING' , image: vigneshphoto },
       { name: 'Pratyaksh Raj', domain: 'POWERTRAIN', image: pratyakshPhoto },
       { name: 'Shreya Keshri', domain: 'BRAKES & SAFETY', image: shreyaPhoto },
       { name: 'Shruti Nath', domain: 'ROLL CAGE', image: shrutiPhoto },

@@ -1,0 +1,152 @@
+
+/* =========================================
+   TEAM NDORS — SHARED BUTTON SYSTEM
+   Matches the Home page Hero buttons
+========================================= */
+
+.ndors-button {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+
+  min-height: 50px;
+  padding: 0 26px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  border-radius: 4px;
+
+  clip-path: polygon(
+    12px 0,
+    100% 0,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    0 100%,
+    0 12px
+  );
+
+  color: #fff;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;
+
+  font-family: var(--font-technical);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  line-height: 1.2;
+  text-transform: uppercase;
+
+  background: rgba(16, 20, 28, 0.72);
+
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.16),
+    0 10px 28px rgba(0, 0, 0, 0.35);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Animated red gradient layer */
+
+.ndors-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+
+  background: linear-gradient(120deg, #ff2a3c, #a90f1c);
+
+  transform: scaleX(0);
+  transform-origin: left;
+
+  transition: transform 0.42s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.ndors-button:hover::before {
+  transform: scaleX(1);
+}
+
+.ndors-button:hover {
+  color: #fff;
+  border-color: #ff4d5c;
+  transform: translateY(-3px);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.25),
+    0 10px 32px rgba(255, 42, 60, 0.35);
+}
+
+/* Primary button */
+
+.ndors-button.primary {
+  background: rgba(255, 42, 60, 0.24);
+  border-color: rgba(255, 42, 60, 0.72);
+}
+
+/* Secondary button */
+
+.ndors-button.secondary {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Arrow animation */
+
+.ndors-button-arrow {
+  flex-shrink: 0;
+  transition: transform 0.3s ease;
+}
+
+.ndors-button:hover .ndors-button-arrow {
+  transform: translateX(5px);
+}
+
+/* Keyboard accessibility */
+
+.ndors-button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 5px;
+}
+
+/* Disabled state */
+
+.ndors-button:disabled,
+.ndors-button[aria-disabled='true'] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+  transform: none;
+}
+
+/* Mobile */
+
+@media (max-width: 768px) {
+  .ndors-button {
+    min-height: 50px;
+    padding-inline: 22px;
+    width: 100%;
+  }
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .ndors-button,
+  .ndors-button::before,
+  .ndors-button-arrow {
+    transition: none;
+  }
+}
