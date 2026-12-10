@@ -11,7 +11,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: #07080b;
+  background: rgba(7, 8, 11, 0.45);
   color: #fff;
 }
 
@@ -34,25 +34,20 @@
   background:
     radial-gradient(circle at 18% 45%, rgba(255, 42, 60, 0.14), transparent 46%),
     linear-gradient(90deg,
-      #07080b 0%,
-      rgba(7, 8, 11, 0.94) 26%,
-      rgba(7, 8, 11, 0.62) 52%,
+      rgba(7, 8, 11, 0.92) 0%,
+      rgba(7, 8, 11, 0.82) 28%,
+      rgba(7, 8, 11, 0.45) 55%,
       rgba(7, 8, 11, 0.12) 100%),
     linear-gradient(0deg,
-      #07080b 0%,
+      rgba(7, 8, 11, 0.92) 0%,
       transparent 32%,
       rgba(7, 8, 11, 0.12) 100%);
 }
 
 .hero-grid-overlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 56px 56px;
+  display: none;
+  background-image: none;
+  background-size: auto;
 }
 
 /* Hero content cleared below the 105px fixed navbar */
@@ -82,23 +77,22 @@
   box-shadow: 0 0 12px rgba(255, 42, 60, 0.65);
 }
 
-/* Futuristic Hero Heading */
+/* Futuristic Hero Heading -> Syncopate */
 .hero-content h1 {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-heading);
-  font-size: clamp(36px, 5vw, 72px);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
 }
 
 .hero-content h1 span {
-  margin-top: 6px;
+  margin-top: 8px;
   white-space: nowrap;
   color: #ff2a3c;
-  text-shadow: 0 0 34px rgba(255, 42, 60, 0.35);
 }
 
 .hero-description {
@@ -110,6 +104,13 @@
   font-family: var(--font-body);
   font-size: 15px;
   line-height: 1.75;
+}
+
+/* Numeric values -> Bodoni Moda */
+.hero .font-numeric,
+.hero [data-numeric] {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* =========================================
@@ -297,7 +298,7 @@
   }
 
   .hero-content h1 {
-    font-size: clamp(28px, 7.6vw, 46px);
+    font-size: clamp(22px, 5.8vw, 34px);
   }
 
   .hero-content h1 span {

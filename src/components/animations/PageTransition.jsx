@@ -5,33 +5,33 @@ import './PageTransition.css'
 const ROUTE_DATA = {
   '/': {
     sector: 'SECTOR 00',
-    title: 'COMMAND TELEMETRY',
-    status: 'CHASSIS & TRACK DATA ONLINE',
-    code: 'SYS.00',
+    title: 'HOME',
+    status: '<<<',
+    code: '...',
   },
   '/teams': {
     sector: 'SECTOR 01',
-    title: 'RACING CREW & UNITS',
-    status: 'ENGINEERING ROSTER SYNCHRONIZED',
-    code: 'CREW.01',
+    title: 'TEAMS',
+    status: '>>>',
+    code: '01',
   },
   '/domains': {
     sector: 'SECTOR 02',
-    title: 'ENGINEERING DOMAINS',
-    status: 'SUBSYSTEM BLUEPRINTS LOADED',
-    code: 'ENG.02',
+    title: 'DOMAINS',
+    status: '>>>',
+    code: '02',
   },
   '/achievements': {
     sector: 'SECTOR 03',
-    title: 'PODIUM & HONORS ARCHIVE',
-    status: 'COMPETITION RECORDS VERIFIED',
-    code: 'RACE.03',
+    title: 'ACHIEVEMENTS',
+    status: '>>>',
+    code: '03',
   },
   '/alumni': {
     sector: 'SECTOR 04',
-    title: 'ALUMNI & HERITAGE VAULT',
-    status: 'LEGACY TELEMETRY RESTORED',
-    code: 'ARC.04',
+    title: 'ALUMNI',
+    status: '>>>',
+    code: '04',
   },
 }
 
@@ -42,8 +42,8 @@ function getRouteMeta(pathname) {
     ROUTE_DATA[pathname] || {
       sector: 'SECTOR 99',
       title: (pathname.replace('/', '') || 'NDORS').toUpperCase(),
-      status: 'SYSTEM LINK ESTABLISHED',
-      code: 'LINK.99',
+      status: '>>>',
+      code: '.',
     }
   )
 }

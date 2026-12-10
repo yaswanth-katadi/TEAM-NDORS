@@ -21,7 +21,8 @@
   --color-border-strong: rgba(255, 255, 255, 0.2);
 
   /* Futuristic & Professional Typography */
-  --font-heading: 'Orbitron', sans-serif;
+  --font-heading: 'Syncopate', sans-serif;
+  --font-numeric: 'Bodoni Moda', Georgia, serif;
   --font-body: 'Plus Jakarta Sans', sans-serif;
   --font-technical: 'JetBrains Mono', monospace;
 

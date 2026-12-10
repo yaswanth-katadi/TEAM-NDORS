@@ -23,9 +23,9 @@ function About() {
         </div>
 
         <div className="about-description">
-          <p className="about-intro">
+          <h3 className="about-intro">
             FROM SPARKS IN THE WORKSHOP TO DUST ON THE TRACK
-          </p>
+          </h3>
 
           <p>
             Team NDORS (NIT Durgapur Off-Road Sports) is the official off-road motorsports team of NIT Durgapur, driven by a passion for automotive engineering and the thrill of building something from the ground up.

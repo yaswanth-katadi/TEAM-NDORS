@@ -2,6 +2,11 @@
    TEAM NDORS — FUTURISTIC GLOBAL DESIGN SYSTEM
 ========================================== */
 
+:root {
+  --font-heading: 'Syncopate', sans-serif;
+  --font-numeric: 'Bodoni Moda', Georgia, serif;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
@@ -23,13 +28,7 @@ body {
   position: relative;
   isolation: isolate;
 
-  background-color: #07080b;
-  background-image:
-    radial-gradient(circle at 14% 12%, rgba(255, 42, 60, 0.14), transparent 38%),
-    radial-gradient(circle at 86% 32%, rgba(226, 157, 82, 0.08), transparent 42%),
-    radial-gradient(circle at 50% 88%, rgba(255, 42, 60, 0.1), transparent 45%),
-    linear-gradient(180deg, #07080b 0%, #0c0f16 50%, #07080b 100%);
-  background-attachment: fixed;
+  background-color: transparent;
   color: var(--color-text-primary);
 
   font-family: var(--font-body);
@@ -41,18 +40,10 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* Precision CAD telemetry grid backdrop */
+/* Precision CAD telemetry grid backdrop (disabled) */
 body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.42;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.028) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
-  background-size: 56px 56px;
+  content: none;
+  background-image: none;
 }
 
 /* Subtle film grain */
@@ -66,18 +57,19 @@ body::after {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
 }
 
-/* Typography */
+/* Typography -> Syncopate */
 h1,
 h2,
 h3,
 h4,
 h5,
 h6 {
-  font-family: var(--font-heading);
+  font-family: var(--font-heading, 'Syncopate', sans-serif);
   color: #f4f6fa;
   font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  line-height: 1.18;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
   text-wrap: balance;
 }
 
@@ -86,6 +78,19 @@ p {
   font-family: var(--font-body);
   font-weight: 400;
   text-wrap: pretty;
+}
+
+/* Numeric / counter / telemetry typography -> Bodoni Moda */
+.font-numeric,
+.num,
+.number,
+.stat-number,
+.stat-value,
+.counter-value,
+.telemetry-value,
+[data-numeric] {
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 a {

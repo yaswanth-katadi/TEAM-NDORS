@@ -153,7 +153,9 @@
 
 .cine-code-tag {
   padding: 2px 6px;
-  font-size: 9.5px;
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 11px;
   letter-spacing: 0.14em;
   color: #ffd166;
   background: #13161f;
@@ -162,11 +164,11 @@
 
 .cine-hud-title {
   margin-top: 14px;
-  font-family: var(--font-heading, 'Orbitron', sans-serif);
-  font-size: clamp(18px, 2.3vw, 25px);
+  font-family: var(--font-heading, 'Syncopate', sans-serif);
+  font-size: clamp(15px, 1.9vw, 21px);
   font-weight: 700;
   line-height: 1.25;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   color: #f4f6fa;
 }
@@ -177,6 +179,12 @@
   font-size: 10.5px;
   letter-spacing: 0.16em;
   color: #9ba3b6;
+}
+
+.cine-transition .font-numeric,
+.cine-transition [data-numeric] {
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .cine-meter-track {
@@ -220,6 +228,10 @@
     gap: 8px;
     font-size: 9px;
     letter-spacing: 0.14em;
+  }
+
+  .cine-hud-title {
+    font-size: clamp(14px, 3.8vw, 18px);
   }
 
   .cine-hud-status {

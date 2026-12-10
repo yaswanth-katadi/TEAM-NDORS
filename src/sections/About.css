@@ -1,18 +1,7 @@
 .about-section {
   position: relative;
   padding: 100px 8% 55px;
-  background:
-  radial-gradient(
-    ellipse at 85% 20%,
-    rgba(181, 18, 32, 0.09),
-    transparent 40%
-  ),
-  linear-gradient(
-    135deg,
-    #141518 0%,
-    #0c0d0f 55%,
-    #171719 100%
-  );
+  background: rgba(12, 13, 16, 0.55);
   color: #fff;
   overflow: hidden;
 }
@@ -43,7 +32,7 @@
 
 .about-index {
   color: #777;
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 2px;
 }
 
@@ -54,22 +43,25 @@
   padding: 85px 0;
   align-items: center;
 }
-.about-heading{
-   background-color: rgba(24, 22, 22, 0.179);
+
+.about-heading {
+  background-color: rgba(24, 22, 22, 0.25);
   backdrop-filter: blur(100px);
-  padding: 20px;
+  padding: 24px;
   border: 1px dotted rgba(93, 93, 93, 0.631);
   clip-path: polygon(36px 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%, 0 36px);
 }
+
 .about-heading h2 {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-heading);
-  font-size: clamp(55px, 7vw, 100px);
-  font-weight: 600;
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 700;
   font-style: normal;
-  line-height: 0.95;
-  letter-spacing: -2px;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .about-heading h2 span {
@@ -78,6 +70,13 @@
 
 .about-description {
   max-width: 500px;
+  background: rgba(16, 17, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 26px;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
 }
 
 .about-intro {
@@ -92,6 +91,15 @@
   font-size: 15px;
   line-height: 1.9;
   margin-bottom: 18px;
+}
+
+/* Numeric values -> Bodoni Moda */
+.about-section .font-numeric,
+.about-section [data-numeric],
+.about-index.font-numeric,
+.about-index[data-numeric] {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .about-link {
@@ -127,55 +135,21 @@
   padding: 25px 0 0;
   border-top: 1px solid #303030;
   color: #ddd;
-  font-family: var(--font-technical);
-  font-size: clamp(18px, 2.5vw, 29px);
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(14px, 1.8vw, 22px);
   font-weight: 700;
-  letter-spacing: 3px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .about-cross {
   color: #e3182b;
 }
 
-@media (max-width: 768px) {
-  .about-section {
-    padding: 75px 6% 40px;
-  }
-
-  .about-layout {
-    grid-template-columns: 1fr;
-    gap: 40px;
-    padding: 60px 0;
-  }
-
-  .about-heading h2 {
-    display: flex;
-    flex-direction: column;
-    font-family: var(--font-heading);
-    font-size: clamp(48px, 6vw, 82px);
-    font-weight: 600;
-    font-style: normal;
-    line-height: 1.05;
-    letter-spacing: -0.05em;
-  }
-
-  .about-description > p:not(.about-intro) {
-    font-size: 14px;
-  }
-
-  .about-bottom {
-    justify-content: center;
-    gap: 12px;
-    font-size: 17px;
-    letter-spacing: 1px;
-  }
-
-  .about-index {
-    font-size: 9px;
-  }
+.about-section > * {
+  position: relative;
+  z-index: 1;
 }
-
-/* MOBILE RESPONSIVENESS IMPROVEMENTS */
 
 @media (max-width: 768px) {
   .about-section {
@@ -207,23 +181,28 @@
   }
 
   .about-heading h2 {
-    font-size: clamp(40px, 10vw, 66px);
-    line-height: 0.98;
-    letter-spacing: -1px;
+    font-size: clamp(24px, 6.4vw, 38px);
+    line-height: 1.15;
+    letter-spacing: 0.04em;
     overflow-wrap: break-word;
   }
 
   .about-description {
     width: 100%;
     max-width: 100%;
+    padding: 20px;
   }
 
-  .about-intro {
+.about-intro {
     font-size: clamp(20px, 2.1vw, 27px);
     font-weight: 500;
     line-height: 1.5;
     margin-bottom: 25px;
   }
+  .about-intro h3{
+    color: #e3182b;
+    font-style: italic;
+}
 
   .about-description > p:not(.about-intro) {
     font-size: 14px;
@@ -239,9 +218,13 @@
   .about-bottom {
     justify-content: flex-start;
     gap: 12px;
-    font-size: clamp(14px, 4vw, 18px);
-    letter-spacing: 1px;
+    font-size: clamp(12px, 3.4vw, 16px);
+    letter-spacing: 0.06em;
     line-height: 1.5;
+  }
+
+  .about-index {
+    font-size: 10px;
   }
 }
 
@@ -252,7 +235,7 @@
   }
 
   .about-heading h2 {
-    font-size: clamp(36px, 9.5vw, 43px);
+    font-size: clamp(22px, 6vw, 30px);
   }
 
   .about-top .section-label {
@@ -262,40 +245,5 @@
 
   .about-intro {
     font-size: 19px;
-  }
-}
-
-.about-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.35;
-
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-
-  background-size: 60px 60px;
-}
-
-.about-section > * {
-  position: relative;
-  z-index: 1;
-}
-
-.about-description {
-  background: rgba(16, 17, 20, 0.94);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 10px;
-  padding: 26px;
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-}
-
-@media (max-width: 768px) {
-  .about-description {
-    padding: 20px;
   }
 }

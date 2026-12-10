@@ -4,8 +4,7 @@ import logo from '../../assets/images/ndors-logo-optimized.png'
 import './IntroLoader.css'
 
 const BOOT_STEPS = [
-  'INITIALIZING CHASSIS TELEMETRY',
-  'CALIBRATING POWERTRAIN & SUSPENSION',
+  'INITIALIZING',
   'SYNCING NIT DURGAPUR RACING DATA',
   'SYSTEMS ONLINE // READY TO LAUNCH',
 ]
@@ -20,7 +19,7 @@ function IntroLoader({ onComplete }) {
     const startTime = Date.now()
     let completionTimer
 
-    const minimumDuration = 2200
+    const minimumDuration = 2600
 
     const handlePageReady = () => {
       pageReady = true
@@ -92,11 +91,11 @@ function IntroLoader({ onComplete }) {
 
           {/* Top telemetry header */}
           <div className="intro-top-hud">
-            <span>SYS // BAJA-SAE-IND</span>
+            <span>// BAJA-SAE-IND</span>
             <span className="intro-live-badge">
-              <i /> TELEMETRY LINK ACTIVE
+              <i />LINK ACTIVE
             </span>
-            <span>NITDGP // 23.5477° N</span>
+            <span>NITDGP //</span>
           </div>
 
           {/* Center Emblem & Title */}

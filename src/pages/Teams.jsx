@@ -290,7 +290,7 @@ function YearCarousel({ year, subtitle, members }) {
                   {member.role && (
                     <span className="member-role">{member.role}</span>
                   )}
-                  <h3>{member.name}</h3>
+                  <h4>{member.name}</h4>
                   <p>{member.domain || 'TEAM NDORS'}</p>
                 </div>
               </article>

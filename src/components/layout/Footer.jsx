@@ -96,13 +96,13 @@ function Footer() {
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} TEAM NDORS</span>
 
-        <span className="footer-tagline">
+        {/* <span className="footer-tagline">
           DESIGN <i>×</i> ENGINEER <i>×</i> BUILD <i>×</i> RACE
-        </span>
+        </span> */}
 
         <span className="footer-credit">
           Made with <b>♥</b> by SAE WEBDEV Team @ {new Date().getFullYear()}
-          <span> · © All rights reserved.</span>
+          <span>  © All rights reserved</span>
         </span>
       </div>
     </footer>

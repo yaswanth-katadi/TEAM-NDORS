@@ -127,17 +127,17 @@ void main() {
   float reveal = smoothstep(0.2, 0.85, pull);
   float shimmer = vn(p + dir * (t * spd * 0.5), 60.0, 12.0) * uShimmer * (1.0 - reveal * 0.75);
   float lit = clamp(band - shimmer, 0.0, 1.0);
-  float glow = pow(lit, uSharpness) * uGlow * (1.0 + reveal * 0.25);
+  float glow = pow(lit, max(uSharpness, 1.2)) * uGlow * (1.0 + reveal * 0.25);
   float core = uLine > 0.0 ? smoothstep(uLine + 0.75, uLine - 0.75, pixels) * max(smoothstep(0.08, 0.6, glow), reveal) : 0.0;
   float shine = clamp(glow, 0.0, 1.0);
-  float energy = max(shine * shine, core * 0.85) * uReveal;
+  float energy = pow(max(shine * shine, core * 0.9), 1.2) * uReveal;
 
-  float h = clamp(0.5 + (peaks - peaks2) * 0.8, 0.0, 1.0);
+  float h = clamp(0.5 + (peaks - peaks2) * 0.85, 0.0, 1.0);
   vec3 tint = palette(h);
 
   if (uLight > 0.5) {
     float chroma = max(tint.r, max(tint.g, tint.b)) - min(tint.r, min(tint.g, tint.b));
-    vec3 ink = mix(vec3(0.07, 0.07, 0.08), tint * 0.55, clamp(chroma * 1.6, 0.0, 1.0));
+    vec3 ink = mix(vec3(0.0, 0.0, 0.0), tint * 0.55, clamp(chroma * 1.6, 0.0, 1.0));
     float cover = energy * uOpacity;
     outColor = uOpaque > 0.5 ? vec4(mix(uBackground, ink, cover), 1.0) : vec4(ink * cover, cover);
     return;
@@ -184,22 +184,22 @@ const link = gl => {
 };
 
 const FluxLines = ({
-  colors = ['#c20000', '#690000', '#580000'],
+  colors = ['#ff1a2d', '#d40417', '#78000b'],
   speed = 0.1,
   scale = 1,
   turbulence = 0.3,
   fluidity = 0.1,
   rimWidth = 0.2,
-  sharpness = 2.5,
-  shimmer = 1.5,
-  glow = 2,
-  lineWidth = 1,
+  sharpness = 2.6,
+  shimmer = 1.4,
+  glow = 2.2,
+  lineWidth = 1.1,
   flowDirection = 'down',
   opacity = 1,
   intro = true,
   lightMode = false,
   transparent = true,
-  backgroundColor,
+  backgroundColor = '#000000',
   paused = false,
   dpr,
   mixBlendMode,
@@ -212,7 +212,7 @@ const FluxLines = ({
   const wakeRef = useRef(null);
 
   const settings = {
-    colors: Array.isArray(colors) && colors.length ? colors.slice(0, MAX_COLORS) : ['#ffffff'],
+    colors: Array.isArray(colors) && colors.length ? colors.slice(0, MAX_COLORS) : ['#ff1a2d'],
     speed,
     scale: Math.max(0.05, scale),
     turbulence,
@@ -294,7 +294,7 @@ const FluxLines = ({
     const render = () => {
       const s = settingsRef.current;
       const ratio = canvas.width / Math.max(1, container.clientWidth);
-      s.colors.forEach((value, index) => palette.set(parse(value, [1, 1, 1]), index * 3));
+      s.colors.forEach((value, index) => palette.set(parse(value, [1, 0.1, 0.18]), index * 3));
       const intro = Math.min(1, reveal);
       gl.viewport(0, 0, canvas.width, canvas.height);
       gl.useProgram(program.program);
@@ -319,7 +319,7 @@ const FluxLines = ({
       gl.uniform1f(u.uReveal, intro * intro * (3 - 2 * intro));
       gl.uniform1f(u.uLight, s.lightMode ? 1 : 0);
       gl.uniform1f(u.uOpaque, s.transparent ? 0 : 1);
-      gl.uniform3fv(u.uBackground, parse(s.backgroundColor, s.lightMode ? [1, 1, 1] : [0.0235, 0.0275, 0.0392]));
+      gl.uniform3fv(u.uBackground, parse(s.backgroundColor, s.lightMode ? [1, 1, 1] : [0.0, 0.0, 0.0]));
       gl.uniform1f(u.uOpacity, s.opacity);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
     };

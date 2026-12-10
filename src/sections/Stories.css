@@ -4,7 +4,7 @@
   --cyber-gold: #ffd166;
   --cyber-gold-glow: rgba(255, 209, 102, 0.65);
   --cyber-amber: #e29d52;
-  --cyber-panel: rgba(14, 16, 22, 0.96);
+  --cyber-panel: rgba(14, 16, 22, 0.88);
   --cyber-border: rgba(255, 255, 255, 0.15);
 
   position: relative;
@@ -13,26 +13,14 @@
   padding: clamp(72px, 8vw, 120px) 6%;
   color: #f5f6f8;
   outline: none;
-  background:
-    radial-gradient(circle at 12% 14%, rgba(255, 42, 60, 0.16), transparent 36%),
-    radial-gradient(circle at 88% 82%, rgba(226, 157, 82, 0.12), transparent 40%),
-    linear-gradient(155deg, #0b0c10 0%, #12141c 52%, #090a0d 100%);
+  background: rgba(10, 12, 17, 0.55);
 }
 
-/* Telemetry background grid */
+/* Telemetry background grid disabled */
 .stories-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: 0.55;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
+  content: none;
+  background-image: none;
+  background-size: auto;
 }
 
 /* Header */
@@ -48,22 +36,21 @@
 
 .stories-header h2 {
   margin-top: 18px;
-  font-family: var(--font-heading);
-  font-size: clamp(44px, 6.2vw, 80px);
-  font-weight: 600;
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
 .stories-header h2 span {
   display: block;
-  margin-top: 4px;
-  font-size: clamp(30px, 8.8vw, 85px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  margin-top: 6px;
+  font-size: clamp(24px, 4.4vw, 58px);
+  line-height: 1.08;
+  letter-spacing: 0.04em;
   color: var(--cyber-red);
-  text-shadow: 0 0 36px rgba(255, 42, 60, 0.38);
 }
 
 .stories-header-right {
@@ -94,9 +81,11 @@
   justify-content: space-between;
   align-items: center;
   color: #8f95a6;
-  font-family: var(--font-technical);
-  font-size: 10px;
-  letter-spacing: 0.18em;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
 }
 
 .stories-telemetry-meta strong {
@@ -279,10 +268,11 @@
 
 .story-number {
   color: var(--cyber-amber);
-  font-family: var(--font-technical);
-  font-size: 11px;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
 }
 
 .story-node-dot {
@@ -410,11 +400,12 @@
 .story-content h3 {
   margin-top: 12px;
   color: #f6f7fa;
-  font-family: var(--font-heading);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.22;
-  letter-spacing: -0.025em;
+  font-family: 'Syncopate', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .story-content p {
@@ -423,6 +414,13 @@
   font-family: var(--font-body);
   font-size: 12.5px;
   line-height: 1.75;
+}
+
+/* Numeric values -> Bodoni Moda */
+.stories-section .font-numeric,
+.stories-section [data-numeric] {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Tablet */
@@ -462,11 +460,11 @@
   }
 
   .stories-header h2 {
-    font-size: clamp(36px, 10vw, 52px);
+    font-size: clamp(22px, 5.6vw, 32px);
   }
 
   .stories-header h2 span {
-    font-size: clamp(48px, 13vw, 72px);
+    font-size: clamp(24px, 6.2vw, 36px);
   }
 
   .stories-subtitle {
@@ -506,7 +504,7 @@
   }
 
   .story-content h3 {
-    font-size: 19.5px;
+    font-size: 13px;
   }
 }
 

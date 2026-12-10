@@ -9,36 +9,14 @@
   overflow: hidden;
   padding: clamp(75px, 9vw, 125px) 8%;
   color: #f5f5f5;
-
-  background:
-    radial-gradient(
-      ellipse at 85% 15%,
-      rgba(181, 18, 32, 0.17),
-      transparent 35%
-    ),
-    radial-gradient(
-      ellipse at 10% 85%,
-      rgba(174, 117, 65, 0.09),
-      transparent 35%
-    ),
-    linear-gradient(135deg, #1c1d20, #101114 55%, #191a1d);
+  background: rgba(14, 15, 18, 0.55);
 }
 
-/* Engineering grid */
-
+/* Engineering grid disabled */
 .vehicles-section::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-
-  background-image:
-    linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
-
-  background-size: 65px 65px;
-  mask-image: linear-gradient(to bottom, black, transparent 90%);
+  content: none;
+  background-image: none;
+  background-size: auto;
 }
 
 /* Heading */
@@ -55,12 +33,13 @@
   margin-top: 22px;
   max-width: 800px;
 
-  font-family: var(--font-heading);
-  font-size: clamp(42px, 6vw, 76px);
-  font-weight: 500;
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(28px, 3.8vw, 52px);
+  font-weight: 700;
   font-style: normal;
-  line-height: 1.02;
-  letter-spacing: -.05em;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
 }
 
 .vehicles-heading h2 span {
@@ -82,20 +61,20 @@
 .vehicle-showcase {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 0.75fr);
   min-height: 470px;
   overflow: hidden;
 
-  background: rgba(16, 17, 20, 0.95);
-  border: 1px solid rgba(255,255,255,.16);
+  background: rgba(16, 17, 20, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 14px;
 
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
 
   box-shadow:
-    0 25px 70px rgba(0,0,0,.45),
-    inset 0 1px 0 rgba(255,255,255,.06);
+    0 25px 70px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.06);
 }
 
 /* Vehicle photography */
@@ -117,13 +96,13 @@
   background:
     linear-gradient(
       0deg,
-      rgba(0,0,0,.5),
+      rgba(0, 0, 0, 0.5),
       transparent 45%
     ),
     linear-gradient(
       90deg,
       transparent 65%,
-      rgba(12,13,15,.25)
+      rgba(12, 13, 15, 0.25)
     );
 }
 
@@ -137,7 +116,7 @@
   object-position: center;
 
   transition:
-    transform 850ms cubic-bezier(.22,1,.36,1),
+    transform 850ms cubic-bezier(0.22, 1, 0.36, 1),
     filter 500ms ease;
 }
 
@@ -146,22 +125,23 @@
   filter: saturate(1.08);
 }
 
-/* Vehicle number */
+/* Vehicle number -> Bodoni Moda */
 
 .vehicle-number {
   position: absolute;
   z-index: 2;
   left: 30px;
-  bottom: 5px;
+  bottom: 10px;
 
-  color: rgba(255,255,255,.88);
-  font-family: var(--font-technical);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
   font-size: clamp(90px, 12vw, 150px);
   font-weight: 700;
-  line-height: .9;
-  letter-spacing: -.05em;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
 
-  text-shadow: 0 5px 25px rgba(0,0,0,.3);
+  text-shadow: 0 5px 25px rgba(0, 0, 0, 0.35);
 }
 
 /* Information panel */
@@ -177,19 +157,9 @@
   min-width: 0;
   padding: clamp(28px, 4vw, 55px);
 
-  background:
-    radial-gradient(
-      circle at 100% 0%,
-      rgba(181,18,32,.15),
-      transparent 45%
-    ),
-    linear-gradient(
-      145deg,
-      rgba(32, 34, 39, 0.96),
-      rgba(15, 16, 19, 0.98)
-    );
+  background: rgba(20, 22, 27, 0.82);
 
-  border-left: 1px solid rgba(255,255,255,.14);
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
 
   backdrop-filter: blur(24px);
   -webkit-backdrop-filter: blur(24px);
@@ -204,7 +174,7 @@
   font-family: var(--font-technical);
   font-size: 15px;
   font-weight: 600;
-  letter-spacing: .16em;
+  letter-spacing: 0.16em;
 }
 
 .vehicle-kicker::before {
@@ -218,11 +188,12 @@
   margin-top: 24px;
 
   color: #fff;
-  font-family: var(--font-heading);
-  font-size: clamp(27px, 3vw, 39px);
-  font-weight: 500;
-  line-height: 1.16;
-  letter-spacing: -.04em;
+  font-family: 'Syncopate', sans-serif;
+  font-size: clamp(20px, 2.2vw, 28px);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   overflow-wrap: anywhere;
 }
 
@@ -232,6 +203,14 @@
   font-family: var(--font-body);
   font-size: 14px;
   line-height: 1.85;
+}
+
+/* Numeric helper inside vehicles section */
+
+.vehicles-section .font-numeric,
+.vehicles-section [data-numeric] {
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 /* Slider controls */
@@ -251,8 +230,8 @@
   place-items: center;
 
   color: #fff;
-  background: rgba(255,255,255,.06);
-  border: 1px solid rgba(255,255,255,.19);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.19);
   border-radius: 50%;
 
   backdrop-filter: blur(12px);
@@ -267,7 +246,7 @@
   background: #b51220;
   border-color: #b51220;
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(181,18,32,.25);
+  box-shadow: 0 8px 22px rgba(181, 18, 32, 0.25);
 }
 
 .vehicle-controls button svg {
@@ -277,9 +256,10 @@
 
 .vehicle-controls > span {
   color: #fff;
-  font-family: var(--font-technical);
-  font-size: 17px;
-  font-weight: 600;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 19px;
+  font-weight: 700;
   letter-spacing: 2px;
 }
 
@@ -305,7 +285,7 @@
 
   border: 0;
   border-radius: 10px;
-  background: rgba(255,255,255,.22);
+  background: rgba(255, 255, 255, 0.22);
 
   cursor: pointer;
   transition: all 300ms ease;
@@ -314,7 +294,7 @@
 .vehicle-progress button.selected {
   width: 65px;
   background: #d51d2d;
-  box-shadow: 0 0 12px rgba(181,18,32,.3);
+  box-shadow: 0 0 12px rgba(181, 18, 32, 0.3);
 }
 
 /* Explore link */
@@ -376,7 +356,7 @@
   .vehicle-info {
     min-height: 280px;
     border-left: 0;
-    border-top: 1px solid rgba(255,255,255,.12);
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
   }
 }
 
@@ -392,7 +372,7 @@
   }
 
   .vehicles-heading h2 {
-    font-size: clamp(36px, 9vw, 52px);
+    font-size: clamp(22px, 5.6vw, 32px);
   }
 
   .vehicles-heading > p {
@@ -420,7 +400,7 @@
 
   .vehicle-info h3 {
     margin-top: 18px;
-    font-size: clamp(25px, 7vw, 33px);
+    font-size: clamp(18px, 5vw, 24px);
   }
 
   .vehicle-info > p {

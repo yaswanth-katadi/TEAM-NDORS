@@ -31,7 +31,7 @@
       rgba(5, 6, 9, 0.92) 100%);
 }
 
-.intro-grid {
+/* .intro-grid {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -41,7 +41,7 @@
     linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
     linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 48px 48px;
-}
+} */
 
 .intro-scanline {
   position: absolute;
@@ -180,16 +180,17 @@
 
 /* Futuristic Typography */
 .intro-title {
-  font-family: var(--font-heading);
-  font-size: clamp(32px, 5.4vw, 56px);
-  font-weight: 800;
-  letter-spacing: 0.16em;
-  line-height: 1.1;
+  font-family: var(--font-heading, 'Syncopate', sans-serif);
+  font-size: clamp(24px, 3.8vw, 42px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-transform: uppercase;
 }
 
 .intro-title-red {
   color: #ff2a3c;
-  text-shadow: 0 0 26px rgba(255, 42, 60, 0.45);
+  /* text-shadow: 0 0 26px rgba(255, 42, 60, 0.45); */
 }
 
 .intro-location {
@@ -245,16 +246,24 @@
 }
 
 .intro-percentage {
-  font-family: var(--font-heading);
-  font-size: 24px;
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 28px;
   font-weight: 700;
   color: #f4f6fa;
 }
 
 .intro-percentage small {
   margin-left: 3px;
-  font-size: 13px;
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+  font-size: 15px;
   color: #ff2a3c;
+}
+
+.intro-loader .font-numeric,
+.intro-loader [data-numeric] {
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+  font-variant-numeric: tabular-nums lining-nums;
 }
 
 .intro-progress-track {
@@ -326,7 +335,8 @@
   }
 
   .intro-title {
-    letter-spacing: 0.1em;
+    font-size: clamp(20px, 5vw, 28px);
+    letter-spacing: 0.06em;
   }
 
   .intro-location {
