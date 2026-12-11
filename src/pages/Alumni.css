@@ -13,6 +13,7 @@
   background:
     linear-gradient(90deg, rgba(8, 8, 8, 0.96), rgba(8, 8, 8, 0.65)),
     url('../assets/images/hero-buggy.jpg') center 55% / cover;
+  background-color: #080808;
 }
 
 .alumni-hero-content {
@@ -210,8 +211,7 @@
   padding: 0;
   text-align: left;
   color: #fff;
-  background: linear-gradient(145deg, rgba(24, 24, 27, 0.97), rgba(14, 14, 16, 0.99));
-  backdrop-filter: blur(12px);
+  background-color: rgba(18, 18, 21, 0.97);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 13px;
   overflow: hidden;
@@ -235,9 +235,7 @@
   min-height: 175px;
   display: grid;
   place-items: center;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(181, 18, 32, 0.2), transparent 60%),
-    linear-gradient(145deg, #303238, #171719);
+  background-color: #1d1e24;
 }
 
 .alumni-avatar {
@@ -352,9 +350,7 @@
   margin-top: 115px;
   padding: 65px 25px;
   text-align: center;
-  background:
-    linear-gradient(rgba(8, 8, 8, 0.92), rgba(8, 8, 8, 0.96)),
-    url('../assets/images/hero-buggy.jpg') center / cover;
+  background-color: rgba(14, 14, 17, 0.96);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 14px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
@@ -388,6 +384,7 @@
   padding: 20px;
   background: rgba(0, 0, 0, 0.82);
   backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
 }
 
 .alumni-modal {
@@ -395,7 +392,7 @@
   width: min(430px, 100%);
   padding: 40px 30px;
   text-align: center;
-  background: linear-gradient(145deg, #1c1c1e, #101011);
+  background-color: #141417;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   animation: alumni-modal-in 250ms ease both;

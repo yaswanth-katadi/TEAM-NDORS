@@ -7,366 +7,437 @@
   justify-content: center;
   overflow: hidden;
   isolation: isolate;
-  background: #06070a;
-  color: #f4f6fa;
+  background-color: #050608;
+  color: var(--color-text-primary, #f4f6fa);
+  contain: layout style paint;
 }
 
-.intro-video {
-  position: absolute;
-  inset: 0;
-  z-index: -4;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  filter: brightness(0.45)  saturate(1.1) contrast(1.08);
-}
-
-.intro-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: -3;
-  background: radial-gradient(circle at center,
-      rgba(7, 8, 12, 0.76) 0%,
-      rgba(5, 6, 9, 0.92) 100%);
-}
-
-/* .intro-grid {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
+.intro-loader.is-launching {
   pointer-events: none;
-  opacity: 0.45;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-  background-size: 48px 48px;
-} */
+}
 
-.intro-scanline {
+.intro-ambient-glow {
   position: absolute;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  background: linear-gradient(180deg,
-      transparent 0%,
-      rgba(255, 42, 60, 0.09) 50%,
-      transparent 100%);
-  animation: loaderScan 2.8s linear infinite;
+  background: radial-gradient(
+    circle at 50% 48%,
+    rgba(227, 24, 43, 0.14) 0%,
+    rgba(5, 6, 8, 0.94) 64%
+  );
 }
 
-@keyframes loaderScan {
-  0% {
-    transform: translateY(-100%);
-  }
-
-  100% {
-    transform: translateY(100%);
-  }
-}
-
-.intro-red-atmosphere {
+/* Corner Brackets */
+.intro-corner {
   position: absolute;
-  inset: 0;
-  z-index: -1;
+  width: 48px;
+  height: 48px;
+  border-color: rgba(227, 24, 43, 0.72);
+  border-style: solid;
   pointer-events: none;
-  background: radial-gradient(circle at 50% 42%,
-      rgba(255, 42, 60, 0.18),
-      transparent 52%);
+  z-index: 4;
+  transition: opacity 0.35s ease;
 }
 
-/* Top HUD Strip */
-.intro-top-hud {
+.intro-loader.is-launching .intro-corner {
+  opacity: 0;
+}
+
+.intro-corner-tl {
+  top: 22px;
+  left: 22px;
+  border-width: 2px 0 0 2px;
+}
+
+.intro-corner-br {
+  bottom: 22px;
+  right: 22px;
+  border-width: 0 2px 2px 0;
+}
+
+.intro-corner-logo {
   position: absolute;
-  top: 26px;
-  left: 5%;
-  right: 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  font-family: var(--font-technical);
-  font-size: 10.5px;
-  letter-spacing: 0.2em;
-  color: #8890a4;
+  top: 24px;
+  right: 28px;
+  z-index: 5;
+  width: clamp(54px, 6vw, 76px);
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 0 14px rgba(255, 42, 60, 0.35));
 }
 
-.intro-live-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #f4f6fa;
-}
-
-.intro-live-badge i {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: #ff2a3c;
-  box-shadow: 0 0 10px #ff2a3c;
-  animation: pulseDot 1.1s ease-in-out infinite;
-}
-
-@keyframes pulseDot {
-
-  0%,
-  100% {
-    opacity: 1;
-    transform: scale(1);
-  }
-
-  50% {
-    opacity: 0.4;
-    transform: scale(0.8);
-  }
-}
-
-/* Main Content */
-.intro-content {
-  width: min(680px, 88vw);
+/* ================= STAGE 1: SPEEDOMETER ================= */
+.intro-stage-gauge {
+  position: relative;
+  z-index: 2;
+  width: min(540px, 88vw);
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
 
-/* Rotating HUD Reticle around Logo */
-.intro-emblem-stage {
-  position: relative;
-  width: clamp(180px, 24vw, 240px);
-  height: clamp(180px, 24vw, 240px);
-  display: grid;
-  place-items: center;
-  margin-bottom: 24px;
+.intro-speedo-svg {
+  width: clamp(230px, 34vw, 310px);
+  height: auto;
+  margin-bottom: 6px;
+  overflow: visible;
 }
 
-.intro-ring {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.intro-ring-outer {
-  border: 1px dashed rgba(255, 42, 60, 0.55);
-  animation: spinCW 14s linear infinite;
-}
-
-.intro-ring-inner {
-  inset: 14px;
-  border: 1.5px solid transparent;
-  border-top-color: #ff2a3c;
-  border-bottom-color: #ffd166;
-  animation: spinCCW 8s linear infinite;
-}
-
-@keyframes spinCW {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes spinCCW {
-  to {
-    transform: rotate(-360deg);
-  }
-}
-
-.intro-logo {
-  width: 68%;
-  max-height: 115px;
-  object-fit: contain;
-  filter: drop-shadow(0 0 18px rgba(255, 42, 60, 0.35));
-}
-
-/* Futuristic Typography */
-.intro-title {
-  font-family: var(--font-heading, 'Syncopate', sans-serif);
-  font-size: clamp(24px, 3.8vw, 42px);
+.intro-speedo-readout {
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+  font-variant-numeric: tabular-nums lining-nums;
+  font-size: 34px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  fill: #f4f6fa;
+}
+
+.intro-speedo-unit {
+  font-family: var(--font-technical, 'JetBrains Mono', monospace);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  fill: #8f98ad;
+}
+
+.intro-title {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-heading, 'Syncopate', sans-serif);
+  font-size: clamp(1.65rem, 3.8vw, 2.75rem);
+  font-weight: 700;
+  font-style: italic;
+  letter-spacing: 0.1em;
   line-height: 1.15;
   text-transform: uppercase;
+  color: #ffffff;
+}
+
+.intro-title-dash {
+  color: rgba(255, 255, 255, 0.55);
 }
 
 .intro-title-red {
-  color: #ff2a3c;
-  /* text-shadow: 0 0 26px rgba(255, 42, 60, 0.45); */
+  color: var(--color-red-bright, #ff2a3c);
+  text-shadow: 0 0 26px rgba(255, 42, 60, 0.5);
+}
+
+.intro-tagline {
+  margin-top: 12px;
+  font-family: var(--font-technical, 'JetBrains Mono', monospace);
+  font-size: clamp(10px, 1.25vw, 12.5px);
+  letter-spacing: 0.3em;
+  color: #cfd5e3;
 }
 
 .intro-location {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
-  margin-top: 16px;
-  font-family: var(--font-technical);
-  font-size: clamp(11px, 1.5vw, 14px);
+  gap: 14px;
+  margin-top: 14px;
+  font-family: var(--font-technical, 'JetBrains Mono', monospace);
+  font-size: clamp(10px, 1.2vw, 12px);
   font-weight: 600;
-  letter-spacing: 0.36em;
-  color: #c2c8d6;
+  letter-spacing: 0.34em;
+  color: var(--color-text-secondary, #aeb4c2);
 }
 
 .intro-location span {
-  width: clamp(32px, 8vw, 84px);
+  width: clamp(28px, 6vw, 56px);
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(255, 42, 60, 0.85), transparent);
+  background: linear-gradient(90deg, transparent, #ff2a3c, transparent);
 }
 
-.intro-tagline {
-  margin-top: 18px;
-  font-family: var(--font-technical);
-  font-size: clamp(10.5px, 1.3vw, 13px);
-  letter-spacing: 0.28em;
-  color: #9ba3b6;
+.intro-loader-bar-wrap {
+  width: min(420px, 84vw);
+  margin-top: 34px;
 }
 
-.intro-tagline strong {
-  color: #ffd166;
-  font-weight: 700;
-}
-
-/* Telemetry Progress Bar */
-.intro-progress-section {
-  width: 100%;
-  margin-top: 48px;
-}
-
-.intro-progress-info {
+.intro-loader-meta {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  margin-bottom: 12px;
-  font-family: var(--font-technical);
+  margin-bottom: 8px;
 }
 
-.intro-boot-status {
-  font-size: 11px;
-  letter-spacing: 0.18em;
-  color: #aeb4c2;
+.intro-loading-label {
+  font-family: var(--font-technical, 'JetBrains Mono', monospace);
+  font-size: 10.5px;
+  letter-spacing: 0.24em;
+  color: #c7cddb;
 }
 
-.intro-percentage {
-  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
+.intro-loading-pct {
+  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif) !important;
   font-variant-numeric: tabular-nums lining-nums;
-  font-size: 28px;
+  font-size: 18px;
   font-weight: 700;
-  color: #f4f6fa;
+  color: var(--color-gold, #ffd166);
 }
 
-.intro-percentage small {
-  margin-left: 3px;
-  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
-  font-size: 15px;
-  color: #ff2a3c;
+.intro-bar-track {
+  width: 100%;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.14);
 }
 
-.intro-loader .font-numeric,
-.intro-loader [data-numeric] {
-  font-family: var(--font-numeric, 'Bodoni Moda', Georgia, serif);
-  font-variant-numeric: tabular-nums lining-nums;
+.intro-bar-fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+  background: linear-gradient(90deg, #b51220 0%, #ff2a3c 72%, #ffd166 100%);
+  box-shadow: 0 0 16px rgba(255, 42, 60, 0.85);
 }
 
-.intro-progress-track {
+/* ================= STAGE 2 & 3: FRONT BAJA BUGGY + ENLARGING HEADLIGHTS ================= */
+.intro-stage-buggy {
+  position: relative;
+  z-index: 3;
+  width: min(640px, 94vw);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  will-change: transform, opacity;
+}
+
+.intro-buggy-frame {
   position: relative;
   width: 100%;
-  height: 8px;
-  padding: 2px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.05);
-  clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
+  max-width: 580px;
 }
 
-.intro-progress-fill {
-  height: 100%;
-  background: linear-gradient(90deg, #b51220, #ff2a3c 70%, #ffd166);
-  box-shadow: 0 0 18px rgba(255, 42, 60, 0.65);
-  transition: width 0.1s linear;
+.intro-buggy-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
 }
 
-/* 4-Corner Tactical Brackets */
-.intro-corner {
+.buggy-lights-fx,
+.buggy-ground-glow {
+  opacity: 0;
+  transition: opacity 0.28s ease;
+}
+
+.buggy-headlight-lens,
+.buggy-lightbar-pod {
+  transition: fill 0.22s ease, filter 0.22s ease;
+}
+
+/* Stage 2: Ignition Flicker & Warm-up */
+.intro-buggy-svg.is-lit .buggy-lights-fx {
+  opacity: 1;
+  animation: headlightIgnite 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-buggy-svg.is-lit .buggy-ground-glow {
+  opacity: 1;
+}
+
+.intro-buggy-svg.is-lit .buggy-headlight-lens {
+  fill: #fff6e5;
+  filter: drop-shadow(0 0 10px rgba(255, 236, 200, 0.85));
+}
+
+.intro-buggy-svg.is-lit .buggy-lightbar-pod {
+  fill: #fff4d6;
+  filter: drop-shadow(0 0 7px rgba(255, 209, 102, 0.85));
+}
+
+.intro-buggy-svg.is-lit .buggy-rollcage {
+  filter: drop-shadow(0 0 12px rgba(255, 42, 60, 0.65));
+}
+
+.intro-buggy-svg.is-lit .buggy-chassis-body {
+  animation: engineIdle 0.14s ease-in-out infinite alternate;
+}
+
+/* Stage 3: SVG Headlight Flares Expand Outward (Softer, Eye-Friendly) */
+.buggy-headlight-surge {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.72s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.55s ease;
+}
+
+.intro-buggy-svg.is-launching .buggy-headlight-surge {
+  transform: scale(2.35);
+  opacity: 0.68;
+}
+
+.intro-buggy-svg.is-launching .buggy-chassis-body {
+  animation: none;
+}
+
+/* Twin GPU-Composited Bloom Orbs — Soft Warm Xenon & Crimson Glow */
+.intro-beam-orb {
   position: absolute;
-  width: 42px;
-  height: 42px;
-  border-color: rgba(255, 42, 60, 0.78);
-  border-style: solid;
+  top: 51.8%;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
   pointer-events: none;
+  z-index: 6;
+  opacity: 0;
+  transform: translate3d(-50%, -50%, 0) scale3d(0.25, 0.25, 1);
+  will-change: transform, opacity;
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 236, 200, 0.58) 0%,
+    rgba(255, 209, 102, 0.34) 26%,
+    rgba(255, 42, 60, 0.18) 56%,
+    rgba(5, 6, 8, 0) 100%
+  );
+  transition:
+    transform 0.74s cubic-bezier(0.45, 0, 0.2, 1),
+    opacity 0.4s ease;
 }
 
-.intro-corner-tl {
-  top: 20px;
-  left: 20px;
-  border-width: 2px 0 0 2px;
+.intro-beam-orb-left {
+  left: 36.3%;
 }
 
-.intro-corner-tr {
-  top: 20px;
-  right: 20px;
-  border-width: 2px 2px 0 0;
+.intro-beam-orb-right {
+  left: 63.7%;
 }
 
-.intro-corner-bl {
-  bottom: 20px;
-  left: 20px;
-  border-width: 0 0 2px 2px;
+/* Warm glow when headlights first ignite */
+.intro-beam-orb.is-lit {
+  opacity: 0.55;
+  transform: translate3d(-50%, -50%, 0) scale3d(1.1, 1.1, 1);
 }
 
-.intro-corner-br {
-  bottom: 20px;
-  right: 20px;
-  border-width: 0 2px 2px 0;
+/* Smooth cinematic high-beam enlargement without harsh white glare */
+.intro-beam-orb.is-surging {
+  opacity: 0.62;
+  transform: translate3d(-50%, -50%, 0) scale3d(13, 13, 1);
+}
+
+@keyframes headlightIgnite {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.88;
+  }
+  32% {
+    opacity: 0.22;
+  }
+  58% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes engineIdle {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -1.3px, 0);
+  }
+}
+
+.intro-ignition-caption {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-technical, 'JetBrains Mono', monospace);
+  font-size: 11px;
+  letter-spacing: 0.24em;
+  color: #e4e8f0;
+}
+
+.intro-ignition-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: #ff2a3c;
+  box-shadow: 0 0 12px #ff2a3c;
+}
+
+/* Soft Atmospheric Veil (Zero white flash — blends smoothly into dark Home page) */
+.intro-launch-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 224, 178, 0.24) 0%,
+    rgba(227, 24, 43, 0.22) 45%,
+    rgba(5, 6, 8, 0.92) 100%
+  );
+  transition: opacity 0.52s cubic-bezier(0.45, 0, 0.2, 1) 0.18s;
+}
+
+.intro-launch-veil.is-active {
+  opacity: 0.85;
 }
 
 /* Mobile */
 @media (max-width: 650px) {
-  .intro-top-hud {
-    font-size: 8.5px;
-    letter-spacing: 0.14em;
+  .intro-corner {
+    width: 30px;
+    height: 30px;
   }
 
-  .intro-top-hud span:last-child {
-    display: none;
+  .intro-corner-tl {
+    top: 14px;
+    left: 14px;
   }
 
-  .intro-emblem-stage {
-    width: 165px;
-    height: 165px;
+  .intro-corner-br {
+    bottom: 14px;
+    right: 14px;
+  }
+
+  .intro-corner-logo {
+    top: 16px;
+    right: 18px;
+    width: 52px;
+  }
+
+  .intro-speedo-svg {
+    width: 225px;
   }
 
   .intro-title {
-    font-size: clamp(20px, 5vw, 28px);
-    letter-spacing: 0.06em;
+    font-size: clamp(1.45rem, 6.8vw, 2rem);
   }
 
-  .intro-location {
-    gap: 10px;
+  .intro-tagline {
+    font-size: 9.5px;
     letter-spacing: 0.2em;
   }
 
-  .intro-progress-section {
-    margin-top: 38px;
-  }
-
-  .intro-boot-status {
+  .intro-ignition-caption {
     font-size: 9.5px;
-    letter-spacing: 0.12em;
+    letter-spacing: 0.16em;
   }
 
-  .intro-corner {
-    width: 26px;
-    height: 26px;
+  .intro-beam-orb {
+    width: 84px;
+    height: 84px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-
-  .intro-scanline,
-  .intro-ring-outer,
-  .intro-ring-inner,
-  .intro-live-badge i,
-  .intro-progress-fill {
+  .intro-buggy-svg.is-lit .buggy-lights-fx,
+  .intro-buggy-svg.is-lit .buggy-chassis-body {
     animation: none;
-    transition: none;
   }
 }

@@ -45,8 +45,9 @@
 }
 
 .about-heading {
-  background-color: rgba(24, 22, 22, 0.25);
-  backdrop-filter: blur(100px);
+  background-color: rgba(16, 17, 21, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   padding: 24px;
   border: 1px dotted rgba(93, 93, 93, 0.631);
   clip-path: polygon(36px 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%, 0 36px);
@@ -70,7 +71,7 @@
 
 .about-description {
   max-width: 500px;
-  background: rgba(16, 17, 20, 0.85);
+  background-color: rgba(16, 17, 20, 0.85);
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 10px;
   padding: 26px;
@@ -180,6 +181,13 @@
     padding: 48px 0;
   }
 
+  .about-heading,
+  .about-description {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background-color: rgba(16, 17, 20, 0.94);
+  }
+
   .about-heading h2 {
     font-size: clamp(24px, 6.4vw, 38px);
     line-height: 1.15;
@@ -193,16 +201,17 @@
     padding: 20px;
   }
 
-.about-intro {
+  .about-intro {
     font-size: clamp(20px, 2.1vw, 27px);
     font-weight: 500;
     line-height: 1.5;
     margin-bottom: 25px;
   }
-  .about-intro h3{
+
+  .about-intro h3 {
     color: #e3182b;
     font-style: italic;
-}
+  }
 
   .about-description > p:not(.about-intro) {
     font-size: 14px;

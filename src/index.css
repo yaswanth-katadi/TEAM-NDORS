@@ -17,6 +17,8 @@
 
 html {
   scroll-behavior: auto;
+  background-color: #06070a !important;
+  overscroll-behavior-y: none;
 }
 
 body {

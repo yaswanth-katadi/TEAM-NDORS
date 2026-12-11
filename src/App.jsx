@@ -174,8 +174,10 @@ function AnimatedRoutes() {
 }
 
 function App() {
-  const [introComplete, setIntroComplete] = useState(false)
   const location = useLocation()
+  const [introComplete, setIntroComplete] = useState(
+    () => location.pathname !== '/'
+  )
   const prevPathRef = useRef(location.pathname)
 
   const [transition, setTransition] = useState({
@@ -213,24 +215,33 @@ function App() {
     }
   }, [location.pathname])
 
+  const showIntro = !introComplete && location.pathname === '/'
+
   return (
     <div className="app-shell">
       <div
         className="global-flux-bg"
         style={{
           position: 'fixed',
-          inset: 0,
+          top: 0,
+          left: 0,
+          width: '100%',
+          height: '100lvh',
+          minHeight: '100vh',
           zIndex: 0,
           pointerEvents: 'none',
           backgroundColor: '#06070a',
+          transform: 'translateZ(0)',
         }}
         aria-hidden="true"
       >
-        <FluxLines
-          colors={['#c20000', '#690000', '#580000']}
-          mouseInteraction={false}
-          clickSwirl={false}
-        />
+        {!showIntro && (
+          <FluxLines
+            colors={['#c20000', '#690000', '#580000']}
+            mouseInteraction={false}
+            clickSwirl={false}
+          />
+        )}
       </div>
 
       <div className="app-foreground" style={{ position: 'relative', zIndex: 1 }}>
@@ -249,7 +260,7 @@ function App() {
         onComplete={handleTransitionComplete}
       />
 
-      {!introComplete && (
+      {showIntro && (
         <IntroLoader onComplete={handleIntroComplete} />
       )}
     </div>
