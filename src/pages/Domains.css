@@ -126,24 +126,6 @@
   font-weight: 800;
 }
 
-.domains-hero-scroll {
-  position: absolute;
-  bottom: 43px;
-  left: 9%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  color: #aaa;
-  font-size: 9px;
-  letter-spacing: 2px;
-}
-
-.domains-hero-scroll span {
-  width: 35px;
-  height: 1px;
-  background: #c51d2b;
-}
-
 /* =========================================
    OVERVIEW SECTION
 ========================================= */
@@ -250,15 +232,11 @@
   color: #e0444e;
 }
 
-/* Vertical layout */
-
 .domains-grid {
   display: flex;
   flex-direction: column;
   gap: 38px;
 }
-
-/* Individual domain cards */
 
 .domain-card,
 .domain-card-featured {
@@ -284,8 +262,6 @@
   box-shadow: 0 18px 45px rgba(0, 0, 0, 0.28);
 }
 
-/* Alternate image and information positions */
-
 .domain-card:nth-child(even) .domain-visual {
   order: 2;
 }
@@ -293,8 +269,6 @@
 .domain-card:nth-child(even) .domain-info {
   order: 1;
 }
-
-/* Domain images */
 
 .domain-visual,
 .domain-card-featured .domain-visual {
@@ -362,8 +336,6 @@
   text-transform: uppercase;
 }
 
-/* Domain information */
-
 .domain-info,
 .domain-card-featured .domain-info {
   display: flex;
@@ -396,7 +368,6 @@
 
 /* =========================================
    TECHNICAL DETAILS
-   ALWAYS VISIBLE — NO EXPAND/COLLAPSE
 ========================================= */
 
 .domain-work {
@@ -457,8 +428,6 @@
   letter-spacing: normal;
   word-spacing: normal;
 }
-
-/* Global numeric helper inside domains page */
 
 .domains-page .font-numeric,
 .domains-page [data-numeric] {
@@ -542,10 +511,6 @@
   pointer-events: none;
 }
 
-/* =========================================
-   ANIMATIONS
-========================================= */
-
 @keyframes domains-reveal {
   from {
     opacity: 0;
@@ -567,10 +532,7 @@
     min-height: 600px;
   }
 
-  .domains-overview {
-    width: 90%;
-  }
-
+  .domains-overview,
   .domains-showcase {
     width: 90%;
   }
@@ -614,8 +576,6 @@
     flex-direction: column;
     min-height: auto;
   }
-
-  /* Reset alternating layout on mobile */
 
   .domain-card:nth-child(even) .domain-visual,
   .domain-card:nth-child(even) .domain-info {
@@ -667,13 +627,15 @@
 }
 
 /* =========================================
-   SMALL MOBILE SCREENS
+   SMALL MOBILE SCREENS (SYMMETRIC SPACING)
 ========================================= */
 
 @media (max-width: 650px) {
   .domains-hero {
-    min-height: 600px;
-    padding: 130px 7% 100px;
+    min-height: auto;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 112px 7% 52px;
     background-position: 62% center;
   }
 
@@ -698,19 +660,14 @@
   }
 
   .domains-hero-index {
-    right: 7%;
-    bottom: 28px;
-  }
-
-  .domains-hero-scroll {
-    left: 7%;
-    bottom: 34px;
-    font-size: 8px;
+    position: static;
+    align-items: flex-start;
+    margin-top: 28px;
   }
 
   .domains-overview {
     width: 88%;
-    padding: 75px 0 45px;
+    padding: 48px 0 42px;
   }
 
   .domains-overview-heading {
@@ -778,10 +735,6 @@
   }
 }
 
-/* =========================================
-   VERY SMALL PHONES
-========================================= */
-
 @media (max-width: 380px) {
   .domains-hero h1 {
     font-size: 24px;
@@ -823,10 +776,6 @@
     font-size: 18px;
   }
 }
-
-/* =========================================
-   REDUCED MOTION ACCESSIBILITY
-========================================= */
 
 @media (prefers-reduced-motion: reduce) {
   .domains-page *,

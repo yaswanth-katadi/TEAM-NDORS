@@ -83,8 +83,9 @@
   font-weight: 800;
   letter-spacing: 0.1em;
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
+
 .ach-scroll-link svg {
   color: var(--ach-red);
   transition: transform 0.3s ease;
@@ -92,7 +93,6 @@
 
 .ach-scroll-link:hover {
   transform: translateY(-2px);
-  transition: all 0.4s ease;
 }
 
 /* =====================================================
@@ -192,11 +192,10 @@
 .ach-result-card {
   position: relative;
   min-width: 0;
-  height: clamp(400px, 32vw, 455px);
-  display: grid;
-  grid-template-rows: 60% 40%;
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
-  background: rgba(9, 9, 11, 0.92);
+  background-color: rgba(9, 9, 11, 0.94);
   border: 1px solid var(--ach-border);
   transition:
     transform 0.4s ease,
@@ -229,8 +228,8 @@
 .ach-result-image {
   position: relative;
   width: 100%;
-  height: 100%;
-  min-height: 0;
+  height: clamp(235px, 20vw, 275px);
+  flex-shrink: 0;
   overflow: hidden;
   background: #151515;
 }
@@ -267,11 +266,11 @@
 /* Result details */
 
 .ach-result-content {
+  flex: 1;
   min-height: 0;
-  padding: 14px 21px 13px;
+  padding: 16px 21px 0;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
 }
 
 .ach-result-meta {
@@ -282,7 +281,7 @@
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
-  margin-bottom: 7px;
+  margin-bottom: 10px;
 }
 
 .ach-result-meta span:last-child {
@@ -296,7 +295,7 @@
   display: flex;
   align-items: center;
   gap: 14px;
-  margin: 0 0 7px;
+  margin: 0 0 10px;
 }
 
 .ach-result-rank-number {
@@ -335,18 +334,20 @@
 
 .ach-result-content > p {
   max-width: 95%;
-  margin: 5px 0 9px;
+  margin: 4px 0 14px;
   color: #999;
   font-size: 12px;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 .ach-result-bottom {
+  margin-top: auto;
   display: flex;
   justify-content: space-between;
   align-items: center;
   border-top: 1px solid var(--ach-border);
-  padding-top: 9px;
+  padding: 9px 0 11px;
+  line-height: 1;
   color: #777;
   font-size: 9px;
   font-weight: 700;
@@ -424,8 +425,6 @@
   transform-style: preserve-3d;
 }
 
-/* Slide dimensions: deliberately smaller */
-
 .ach-gallery-card {
   position: absolute;
   top: 50%;
@@ -481,8 +480,6 @@
     filter 650ms ease;
 }
 
-/* Active slide */
-
 .ach-gallery-card.is-active {
   border-color: rgba(226, 29, 43, 0.75);
   box-shadow:
@@ -495,8 +492,6 @@
 .ach-gallery-card.is-active img {
   transform: scale(1.015);
 }
-
-/* Side previews */
 
 .ach-gallery-card:not(.is-active) {
   filter: brightness(0.48) saturate(0.75);
@@ -633,8 +628,6 @@
   letter-spacing: 0.16em;
 }
 
-/* Global numeric helper inside achievements page */
-
 .achievements-page .font-numeric,
 .achievements-page [data-numeric] {
   font-family: 'Bodoni Moda', Georgia, serif;
@@ -677,13 +670,12 @@
     gap: 20px;
   }
 
-  .ach-result-card {
-    height: 420px;
-    grid-template-rows: 57% 43%;
+  .ach-result-image {
+    height: 235px;
   }
 
   .ach-result-content {
-    padding: 13px 16px 12px;
+    padding: 15px 16px 0;
   }
 
   .ach-result-rank-number {
@@ -701,7 +693,7 @@
 }
 
 /* =====================================================
-   MOBILE
+   MOBILE (SYMMETRIC HERO SPACING)
 ===================================================== */
 
 @media (max-width: 640px) {
@@ -710,8 +702,8 @@
   }
 
   .ach-hero {
-    min-height: min(650px, calc(82svh - 68px));
-    padding: 38px 7% 75px;
+    min-height: auto;
+    padding: 52px 7% 56px;
   }
 
   .ach-eyebrow {
@@ -734,7 +726,7 @@
 
   .ach-intro {
     width: 86%;
-    padding: 50px 0;
+    padding: 44px 0;
   }
 
   .ach-intro h2,
@@ -764,21 +756,24 @@
     gap: 18px;
   }
 
-  .ach-result-card {
-    height: 440px;
-    grid-template-rows: 59% 41%;
+  .ach-result-image {
+    height: 245px;
   }
 
   .ach-result-content {
-    padding: 14px 18px 13px;
+    padding: 15px 18px 0;
   }
 
   .ach-result-rank-number {
-    font-size: 65px;
+    font-size: 62px;
   }
 
   .ach-result-rank h3 {
     font-size: 12px;
+  }
+
+  .ach-result-bottom {
+    padding: 8px 0 10px;
   }
 
   .ach-gallery-section {
@@ -876,16 +871,16 @@
     font-size: 20px;
   }
 
-  .ach-result-card {
-    height: 420px;
+  .ach-result-image {
+    height: 220px;
   }
 
   .ach-result-content {
-    padding: 12px 15px;
+    padding: 13px 15px 0;
   }
 
   .ach-result-rank-number {
-    font-size: 60px;
+    font-size: 56px;
   }
 
   .ach-gallery-carousel {

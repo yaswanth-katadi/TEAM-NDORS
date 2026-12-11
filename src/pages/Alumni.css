@@ -9,11 +9,8 @@
   min-height: 390px;
   display: flex;
   align-items: center;
-  padding: 100px 8% 70px;
-  background:
-    linear-gradient(90deg, rgba(8, 8, 8, 0.96), rgba(8, 8, 8, 0.65)),
-    url('../assets/images/hero-buggy.jpg') center 55% / cover;
-  background-color: #080808;
+  padding: 120px 8% 70px;
+  background: transparent;
 }
 
 .alumni-hero-content {
@@ -525,8 +522,8 @@
 
 @media (max-width: 768px) {
   .alumni-hero {
-    min-height: 340px;
-    padding: 90px 7% 55px;
+    min-height: 330px;
+    padding: 108px 7% 50px;
   }
 
   .alumni-hero h1 {
@@ -535,7 +532,7 @@
 
   .alumni-content {
     width: 90%;
-    padding-top: 50px;
+    padding-top: 45px;
   }
 
   .alumni-stats {
@@ -556,7 +553,8 @@
 
 @media (max-width: 520px) {
   .alumni-hero {
-    min-height: 300px;
+    min-height: 290px;
+    padding: 102px 7% 42px;
   }
 
   .alumni-hero p {

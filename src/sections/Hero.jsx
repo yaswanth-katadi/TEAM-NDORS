@@ -1,6 +1,4 @@
-
 import { useLayoutEffect, useRef } from 'react'
-// import { ChevronDown } from 'lucide-react'
 import { gsap } from 'gsap'
 
 import NdorsButton from '../components/NdorsButton'
@@ -117,11 +115,6 @@ function Hero() {
 
       <div className="hero-bottom">
         <span>DESIGN // BUILD // RACE</span>
-
-        {/* <a href="#about" onClick={handleExploreJourney}>
-          SCROLL TO EXPLORE <ChevronDown size={17} />
-        </a> */}
-
         <span>TEAM NDORS // NIT DURGAPUR</span>
       </div>
     </section>

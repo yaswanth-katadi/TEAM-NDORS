@@ -83,7 +83,6 @@ const domains = [
 function Domains() {
   return (
     <main className="domains-page">
-
       {/* HERO */}
       <section className="domains-hero">
         <div className="domains-hero-overlay" />
@@ -121,11 +120,6 @@ function Domains() {
         <div className="domains-hero-index">
           <span>NDORS</span>
           <span>ENGINEERING DIVISION / 2026</span>
-        </div>
-
-        <div className="domains-hero-scroll">
-          <span />
-          SCROLL TO EXPLORE
         </div>
       </section>
 
@@ -277,7 +271,6 @@ function Domains() {
           NDORS
         </div>
       </section>
-
     </main>
   )
 }
